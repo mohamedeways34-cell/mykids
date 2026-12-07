@@ -62,6 +62,15 @@ main{flex:1;overflow-y:auto;padding:4px 16px 24px}
 .btn:disabled{opacity:.55}
 .setup ol{padding-inline-start:20px;margin:8px 0 0}
 .setup li{margin:6px 0}
+.icb{padding:8px 10px;display:grid;place-items:center}
+.icb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.opts button{border:2px solid var(--l);background:var(--k);border-radius:14px;padding:10px 6px;font-weight:600;font-size:14px;min-height:48px}
+.opts button.on{border-color:var(--c)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--l)}
+.sw button.on{box-shadow:0 0 0 3px var(--ink)}
+.sw button.auto{width:auto;border-radius:24px;padding:0 14px;background:var(--k);font-weight:600;font-size:14px}
 </style>
 <div class="app" id="app">
 <header class="top" id="top"></header>
@@ -175,6 +184,11 @@ const COLS=['#f2522f','#1f7fd8','#e0a000','#178a52','#7b4fd6','#e0457b'];
 const ready=!!window.firebase&&!CFG.apiKey.startsWith('PASTE');
 let auth=null,fs=null,sec=null,FV=null;
 if(ready){firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();sec=firebase.initializeApp(CFG,'sec');FV=firebase.firestore.FieldValue}
+const GIRL='#e0559a',BOY='#2f80d8';
+const SW=[['pink','وردي','#e0559a'],['blue','أزرق','#2f80d8'],['orange','برتقالي','#f2522f'],['green','أخضر','#178a52'],['purple','بنفسجي','#7b4fd6']];
+let TH={mode:'auto',color:'auto'};
+try{const t=JSON.parse(localStorage.getItem('mykids-theme'));if(t&&t.mode)TH=t}catch(e){}
+const saveTH=()=>{try{localStorage.setItem('mykids-theme',JSON.stringify(TH))}catch(e){}};
 let S=null,phase=ready?'loading':'setup',tab='',sub='chat',addT='day',sel=null,pay=null,meth='insta',lerr='',unsub=null,chatK=null;
 const nRef=()=>fs.collection('nurseries').doc(S.n);
 const K=()=>S.role==='p'?S.kid:(S.kids||[]).find(k=>k.id===sel);
@@ -199,6 +213,7 @@ const empty=t=>'<div class="card mut">'+t+'</div>';
 const lock=t=>'<div class="lock">'+ic('lock')+'<span>'+t+'</span></div>';
 const kidPick=()=>'<label for="ks">الطفل</label><select id="ks">'+S.kids.map(k=>'<option value="'+esc(k.id)+'"'+(k.id===sel?' selected':'')+'>'+esc(k.name)+' · '+esc(k.cls)+'</option>').join('')+'</select>';
 const arr=x=>Array.isArray(x)?x:[];
+const kidName=(id,fb)=>((S&&S.kids)||[]).find(k=>k.id===id)?.name||fb||'';
 const wait=t=>'<div class="wait"><div><i></i>'+(t||'جاري التحميل…')+'</div></div>';
 const V={
 setup(){return '<div class="card setup" style="margin-top:20px"><h2 style="font-size:24px">التطبيق محتاج يتربط بـ Firebase</h2><ol><li>اعمل مشروع في console.firebase.google.com وضيف Web app.</li><li>انسخ قيم firebaseConfig وحطها في أول الملف مكان PASTE.</li><li>فعّل Email/Password من Authentication، واعمل Firestore Database.</li><li>الصق ملف firestore.rules في تبويب Rules.</li><li>ضيف مستخدم owner@mykids.app من Authentication › Users.</li></ol></div>'},
@@ -229,7 +244,7 @@ pfb(){return '<form class="card" data-f="fb" style="margin-top:14px"><label for=
  '<h2 class="h">اللي بعته قبل كده</h2>'+(S.fb.length?'<div class="list">'+S.fb.map(fbCard).join('')+'</div>':empty('لسه مبعتش حاجة.'))},
 kids(){const n=S.nur,unpaid=S.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.a,0),open=S.fb.filter(b=>!b.reply).length;
  return '<section class="hero" style="display:block"><h1>'+esc(n.name)+'</h1><p>'+esc(n.area)+'</p><div class="stats"><div><b>'+S.kids.length.toLocaleString('ar-EG')+'</b><span>طفل</span></div><div><b>'+open.toLocaleString('ar-EG')+'</b><span>شكوى مفتوحة</span></div><div><b class="nw" style="font-size:18px">'+unpaid.toLocaleString('ar-EG')+'</b><span>ج.م مستحقة</span></div></div></section>'+
- '<h2 class="h">الأطفال</h2>'+(S.kids.length?'<div class="list">'+S.kids.map(k=>'<div class="card row">'+kidSvg(k.g,'sm')+'<div><b>'+esc(k.name)+'</b><div class="mut">'+esc(k.cls)+' · دخول: <span dir="ltr">'+esc(k.parentUser)+'</span></div></div></div>').join('')+'</div>':empty('لسه مفيش أطفال. سجّل أول طفل من تحت.'))+
+ '<h2 class="h">الأطفال</h2>'+(S.kids.length?'<div class="list">'+S.kids.map(k=>'<div class="card row">'+kidSvg(k.g,'sm')+'<div><b>'+esc(k.name)+'</b><div class="mut">'+esc(k.cls)+' · دخول: <span dir="ltr">'+esc(k.parentUser)+'</span></div></div><button class="btn ghost" data-editkid="'+esc(k.id)+'">تعديل</button></div>').join('')+'</div>':empty('لسه مفيش أطفال. سجّل أول طفل من تحت.'))+
  '<h2 class="h">تسجيل طفل جديد</h2><form class="card" data-f="kid"><label for="kn">اسم الطفل</label><input id="kn" required><div class="two"><div><label for="kc">الفصل</label><input id="kc" required placeholder="KG1"></div><div><label for="kg">النوع</label><select id="kg"><option value="m">ولد</option><option value="f">بنت</option></select></div></div><div class="two"><div><label for="ku">اسم دخول ولي الأمر</label><input id="ku" dir="ltr" autocapitalize="none" required placeholder="laila"></div><div><label for="kp">كلمة السر</label><input id="kp" dir="ltr" required minlength="6" placeholder="6 حروف على الأقل"></div></div><p class="mut">اسم الدخول بالإنجليزي من غير مسافات. ابعت الاسم وكلمة السر لولي الأمر.</p><button class="btn wide">تسجيل وإنشاء حساب</button></form>'},
 add(){const T=[['day','تقرير اليوم'],['note','ملاحظة'],['exam','درجة'],['skill','تقييم مادة'],['fee','مصاريف'],['event','فعالية'],['info','بيانات الحضانة']],k=K(),n=S.nur;
  const F={day:()=>'<form class="card" data-f="day">'+kidPick()+['الحضور','الأكل','النوم','المزاج'].map((l,i)=>'<label for="d'+i+'">'+l+'</label><input id="d'+i+'" value="'+esc(k.dayDate===today()?arr(k.day)[i]?.v||'':'')+'">').join('')+'<button class="btn wide">نشر التقرير</button></form>',
@@ -242,7 +257,7 @@ add(){const T=[['day','تقرير اليوم'],['note','ملاحظة'],['exam','
  const needKid=!['event','info'].includes(addT);
  return '<div class="chips">'+T.map(t=>'<button data-addt="'+t[0]+'" class="'+(addT===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div style="margin-top:12px">'+(k||!needKid?F[addT]():empty('سجّل طفل الأول من تبويب الأطفال.'))+'</div>'},
 pays(){const all=S.fees.slice().sort((a,b)=>(a.paid?2:a.pend?0:1)-(b.paid?2:b.pend?0:1)),got=all.filter(f=>f.paid).reduce((a,f)=>a+f.a,0);
- return '<section class="paytop"><span>اتحصّل</span><b>'+money(got)+'</b></section><h2 class="h">كل المصاريف</h2>'+(all.length?'<div class="list">'+all.map(f=>'<div class="card row"><div><b>'+esc(f.kidName)+'</b><div class="mut">'+esc(f.t)+' · '+money(f.a)+(f.how?' · '+esc(f.how):'')+'</div></div>'+(f.paid?'<span class="pill ok">مدفوع</span>':f.pend?'<button class="btn alt" data-ok="'+esc(f.id)+'">تأكيد الاستلام</button>':'<span class="pill">لسه</span>')+'</div>').join('')+'</div>':empty('مفيش مصاريف.'))},
+ return '<section class="paytop"><span>اتحصّل</span><b>'+money(got)+'</b></section><h2 class="h">كل المصاريف</h2>'+(all.length?'<div class="list">'+all.map(f=>'<div class="card row"><div><b>'+esc(kidName(f.kid,f.kidName))+'</b><div class="mut">'+esc(f.t)+' · '+money(f.a)+(f.how?' · '+esc(f.how):'')+'</div></div>'+(f.paid?'<span class="pill ok">مدفوع</span>':f.pend?'<button class="btn alt" data-ok="'+esc(f.id)+'">تأكيد الاستلام</button>':'<span class="pill">لسه</span>')+'</div>').join('')+'</div>':empty('مفيش مصاريف.'))},
 fb(){const l=S.fb.slice().sort((a,b)=>(a.reply?1:0)-(b.reply?1:0));
  return '<h2 class="h">الاقتراحات والشكاوي</h2>'+(l.length?'<div class="list">'+l.map(b=>fbCard(b)+(b.reply?'':'<form class="card" data-f="re" data-id="'+esc(b.id)+'" style="margin-top:-6px"><label for="r-'+esc(b.id)+'">الرد</label><textarea id="r-'+esc(b.id)+'" rows="2" required></textarea><button class="btn alt wide">إرسال الرد</button></form>')).join('')+'</div>':empty('مفيش رسايل.'))},
 nurs(){const N=S.nurs||[];return '<section class="hero" style="display:block;--n:var(--ink)"><h1>المنصة</h1><p>My Kids</p><div class="stats"><div><b>'+N.length.toLocaleString('ar-EG')+'</b><span>حضانة</span></div><div><b>'+N.reduce((a,n)=>a+(n.kidsCount||0),0).toLocaleString('ar-EG')+'</b><span>طفل</span></div></div></section>'+
@@ -250,7 +265,7 @@ nurs(){const N=S.nurs||[];return '<section class="hero" style="display:block;--n
  lock('صاحب المنصة بيشوف أعداد بس، مش بيانات الأطفال.')+
  '<h2 class="h">إضافة حضانة جديدة</h2><form class="card" data-f="nur"><label for="nn">اسم الحضانة</label><input id="nn" required><label for="na">المنطقة</label><input id="na" required><div class="two"><div><label for="nu">اسم دخول الإدارة</label><input id="nu" dir="ltr" autocapitalize="none" required></div><div><label for="np">كلمة السر</label><input id="np" dir="ltr" required minlength="6"></div></div><button class="btn wide">إضافة الحضانة</button></form>'}
 };
-function fbCard(b){return '<div class="card"><div class="row"><span class="pill '+(b.ty==='شكوى'?'r':'w')+'">'+esc(b.ty)+'</span><div class="mut">'+(S.role==='a'?(b.anon?'ولي أمر (من غير اسم)':'ولي أمر '+esc(b.kidName))+' · ':'')+fd(b.d,{day:'numeric',month:'long'})+'</div>'+(b.reply?'<span class="pill ok">اترد</span>':'<span class="pill">جديدة</span>')+'</div><p style="margin:8px 0 0">'+esc(b.t)+'</p>'+(b.reply?'<div class="reply"><b>رد الإدارة:</b> '+esc(b.reply)+'</div>':'')+'</div>'}
+function fbCard(b){return '<div class="card"><div class="row"><span class="pill '+(b.ty==='شكوى'?'r':'w')+'">'+esc(b.ty)+'</span><div class="mut">'+(S.role==='a'?(b.anon?'ولي أمر (من غير اسم)':'ولي أمر '+esc(kidName(b.kid,b.kidName)))+' · ':'')+fd(b.d,{day:'numeric',month:'long'})+'</div>'+(b.reply?'<span class="pill ok">اترد</span>':'<span class="pill">جديدة</span>')+'</div><p style="margin:8px 0 0">'+esc(b.t)+'</p>'+(b.reply?'<div class="reply"><b>رد الإدارة:</b> '+esc(b.reply)+'</div>':'')+'</div>'}
 async function load(){
  if(S.role==='o'){S.nurs=(await fs.collection('nurseries').get()).docs.map(dd);return}
  const r=nRef();
@@ -267,6 +282,24 @@ function go(t){if(t)tab=t;const tabs=TABS[S.role];if(!tabs.some(x=>x[0]===tab))t
  else if(unsub){unsub();unsub=null;chatK=null}
  render()}
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+function applyTheme(){const r=document.documentElement,app=$('#app');
+ if(TH.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',TH.mode);
+ const pick=SW.find(x=>x[0]===TH.color);let c=null,n=null;
+ if(pick){c=n=pick[2]}
+ else if(S&&phase==='app'&&S.role==='p'&&S.kid){c=n=S.kid.g==='f'?GIRL:BOY}
+ else if(S&&phase==='app'&&S.role==='a'&&S.nur&&/^#[0-9a-f]{6}$/i.test(S.nur.col)){n=S.nur.col}
+ if(c)app.style.setProperty('--c',c);else app.style.removeProperty('--c');
+ if(n)app.style.setProperty('--n',n);else app.style.removeProperty('--n')}
+function themeSheet(){const autoLbl=S&&S.role==='p'?'حسب الطفل':S&&S.role==='a'?'لون الحضانة':'تلقائي';
+ $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:24px">السمة</h2><div class="mut">بتتحفظ على الموبايل ده بس</div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>'+
+ '<label>الوضع</label><div class="opts">'+[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(x=>'<button data-tm="'+x[0]+'" class="'+(TH.mode===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<label>اللون</label><div class="sw"><button class="auto'+(TH.color==='auto'?' on':'')+'" data-tc="auto">'+autoLbl+'</button>'+SW.map(x=>'<button data-tc="'+x[0]+'" class="'+(TH.color===x[0]?'on':'')+'" style="background:'+x[2]+'" aria-label="'+x[1]+'"></button>').join('')+'</div>'+
+ (S&&S.role==='p'?'<p class="mut" style="margin-top:12px">"حسب الطفل": وردي للبنات وأزرق للولاد.</p>':'');
+ $('#shade').classList.add('open')}
+function kidSheet(id){const k=S.kids.find(x=>x.id===id);if(!k)return;
+ $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:24px">تعديل بيانات الطفل</h2><div class="mut">دخول ولي الأمر: <span dir="ltr">'+esc(k.parentUser)+'</span></div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>'+
+ '<form data-f="editkid" data-id="'+esc(k.id)+'"><label for="ekn">اسم الطفل</label><input id="ekn" required value="'+esc(k.name)+'"><div class="two"><div><label for="ekc">الفصل</label><input id="ekc" required value="'+esc(k.cls)+'"></div><div><label for="ekg">النوع</label><select id="ekg"><option value="m"'+(k.g!=='f'?' selected':'')+'>ولد</option><option value="f"'+(k.g==='f'?' selected':'')+'>بنت</option></select></div></div><button class="btn wide">حفظ التعديل</button></form>';
+ $('#shade').classList.add('open')}
 function sheet(){const k=S.kid,n=S.nur,f=S.fees.find(x=>x.id===pay);if(!f)return;
  const m={insta:n.insta?'<p class="mut">حوّل المبلغ من تطبيق إنستاباي على العنوان ده، واكتب اسم الطفل في الملاحظات:</p><div class="code">'+esc(n.insta)+'</div><button class="btn wide" data-done="إنستاباي">أنا حوّلت المبلغ</button>':empty('الحضانة لسه مضافتش عنوان إنستاباي.'),
  wallet:n.wallet?'<p class="mut">حوّل من فودافون كاش أو أي محفظة على الرقم ده:</p><div class="code">'+esc(n.wallet)+'</div><button class="btn wide" data-done="محفظة موبايل">أنا حوّلت المبلغ</button>':empty('الحضانة لسه مضافتش رقم محفظة.'),
@@ -274,9 +307,9 @@ function sheet(){const k=S.kid,n=S.nur,f=S.fees.find(x=>x.id===pay);if(!f)return
  $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:22px">'+esc(f.t)+'</h2><b class="dsp" style="font-size:28px;color:var(--c)">'+money(f.a)+'</b><div class="mut">'+esc(k.name)+'</div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div><div class="meth">'+[['insta','إنستاباي'],['wallet','محفظة موبايل'],['visa','فيزا (قريبًا)']].map(x=>'<button data-m="'+x[0]+'" class="'+(meth===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+m[meth];
  $('#shade').classList.add('open')}
 function render(){const app=$('#app');
- if(phase!=='app'){$('#top').innerHTML='';$('#nav').innerHTML='';$('#sendbar').innerHTML='';$('#v').innerHTML=phase==='setup'?V.setup():phase==='login'?V.login():wait();app.style.removeProperty('--n');return}
- const tabs=TABS[S.role],n=S.role==='o'?null:S.nur;app.style.setProperty('--n',n&&/^#[0-9a-f]{6}$/i.test(n.col)?n.col:'var(--c)');
- $('#top').innerHTML=logoSvg+'<h3>My Kids<small>'+(n?esc(n.name):'صاحب المنصة')+' · <span dir="ltr">'+esc(S.user)+'</span></small></h3><button class="btn ghost" data-out style="padding:8px 12px">خروج</button>';
+ if(phase!=='app'){$('#top').innerHTML='';$('#nav').innerHTML='';$('#sendbar').innerHTML='';$('#v').innerHTML=phase==='setup'?V.setup():phase==='login'?V.login():wait();applyTheme();return}
+ const tabs=TABS[S.role],n=S.role==='o'?null:S.nur;applyTheme();
+ $('#top').innerHTML=logoSvg+'<h3>My Kids<small>'+(n?esc(n.name):'صاحب المنصة')+' · <span dir="ltr">'+esc(S.user)+'</span></small></h3><button class="btn ghost icb" data-themeopen aria-label="السمة"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button><button class="btn ghost" data-out style="padding:8px 12px">خروج</button>';
  $('#v').innerHTML=V[tab]();$('#v').scrollTop=chatOn()?1e6:0;
  const open=S.role==='a'?S.fb.filter(b=>!b.reply).length:0;
  $('#nav').innerHTML=tabs.length>1?tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+ic(t[2])+t[1]+(t[0]==='fb'&&open?'<i>'+open+'</i>':'')+'</button>').join(''):'';
@@ -302,6 +335,10 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.addt){addT=d.addt;render()}
  else if(d.pay){pay=d.pay;sheet()}
  else if(d.m){meth=d.m;sheet()}
+ else if(b.hasAttribute('data-themeopen')){themeSheet()}
+ else if(d.tm){TH.mode=d.tm;saveTH();applyTheme();themeSheet()}
+ else if(d.tc){TH.color=d.tc;saveTH();applyTheme();themeSheet()}
+ else if(d.editkid){kidSheet(d.editkid)}
  else if(d.done){b.disabled=true;await nRef().collection('fees').doc(pay).update({pend:true,how:d.done});$('#shade').classList.remove('open');toast('اتبعت للحضانة، وهتأكد الاستلام');await load();render()}
  else if(d.ok){b.disabled=true;await nRef().collection('fees').doc(d.ok).update({paid:true,pend:false});toast('اتأكد الاستلام وظهر عند ولي الأمر');await load();render()}
  }catch(e){b.disabled=false;toast(msg(e))}});
@@ -326,6 +363,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.ta
   await ref.set({name:v('kn'),cls:v('kc'),g:$('#kg').value,parentUser:u,day:[],skills:[],exams:[],notes:[]});
   await fs.collection('profiles').doc(uidN).set({role:'p',nursery:S.n,kid:ref.id,username:u});
   await nRef().update({kidsCount:FV.increment(1)});sel=ref.id;toast('اتسجل. ابعت لولي الأمر: '+u)}
+ else if(f==='editkid'){await nRef().collection('kids').doc(fm.dataset.id).update({name:v('ekn'),cls:v('ekc'),g:$('#ekg').value});$('#shade').classList.remove('open');toast('بيانات الطفل اتعدّلت')}
  else if(f==='nur'){const u=v('nu').toLowerCase();if(!okUser(u)){toast('اسم الدخول بالإنجليزي أو أرقام، من 3 لـ 30 حرف');return}
   const uidN=await makeUser(u,$('#np').value),ref=fs.collection('nurseries').doc();
   await ref.set({name:v('nn'),area:v('na'),col:COLS[(S.nurs||[]).length%6],insta:'',wallet:'',hours:[],sched:[],teachers:[],adminUser:u,kidsCount:0});
