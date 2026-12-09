@@ -2,18 +2,19 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2522f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Kids">
+<link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%23f2522f'/%3E%3Ccircle cx='192' cy='192' r='64' fill='%23fff'/%3E%3Cpath d='M77 422c0-90 51-141 115-141s115 51 115 141z' fill='%23fff'/%3E%3Ccircle cx='352' cy='243' r='49' fill='%23ffc22e'/%3E%3Cpath d='M269 422c0-64 38-102 83-102s83 38 83 102z' fill='%23ffc22e'/%3E%3C/svg%3E">
+<link id="apple-icon" rel="apple-touch-icon" href="">
+<link id="app-manifest" rel="manifest" href="">
 <title>My Kids</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday and warm: parents checking on small children
-   IDEA a nursery's daily report notebook, one per child, inside one platform app
-   PICTURE the app itself: sign-in, child card in the nursery's own colour, live tabs
-   COLOUR sun-yellow backdrop, coral brand, each nursery's colour on its child cards, white surface
-   TYPE Baloo Bhaijaan 2 (rounded Arabic) + IBM Plex Sans Arabic
-   LAYOUT one phone-width column; full screen on a phone, framed on desktop */
 :root{color-scheme:light dark;--bd:light-dark(#ffd75e,#2a2008);--bg:light-dark(#fff,#191513);--ink:light-dark(#1f1b2c,#f5f0ea);--m:light-dark(#6c6776,#aaa39e);--l:light-dark(#efe8e1,#302925);--k:light-dark(#fff6ef,#231d1a);--c:light-dark(#f2522f,#ff7558);--s:light-dark(#1f7fd8,#5eaaf2);--y:#ffc22e;--ok:light-dark(#178a52,#4cc98a);--n:var(--c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,15 +25,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--s);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
 .app{position:relative;width:100%;max-width:440px;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:600px){.app{height:min(100% - 40px,900px);border-radius:34px;border:8px solid var(--ink)}}
 .top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;padding-top:max(14px,env(safe-area-inset-top))}
 .top:empty{display:none}
-.logo{width:40px;height:40px;flex:none}
+.logo{width:40px;height:40px;flex:none;border-radius:12px;object-fit:cover}
 .top h3{font-size:20px;flex:1}
 .top small{display:block;font:12px/1.3 "IBM Plex Sans Arabic";color:var(--m)}
 main{flex:1;overflow-y:auto;padding:4px 16px 24px}
@@ -43,23 +40,23 @@ main{flex:1;overflow-y:auto;padding:4px 16px 24px}
 .row>div{flex:1}
 .mut{color:var(--m);font-size:14px}
 .nw{white-space:nowrap}
-.btn{border:0;border-radius:14px;background:var(--c);color:#fff;font-weight:600;padding:10px 16px;min-height:44px}
+.btn{border:0;border-radius:14px;background:var(--c);color:#fff;font-weight:600;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .btn.alt{background:var(--s)}
+.btn.wa{background:#25D366;color:#fff}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--l)}
 .btn.wide{width:100%;margin-top:12px}
-.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--l);white-space:nowrap}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;flex:none}
+.btn.danger{background:#d93636;color:#fff;border-color:transparent}
+.btn:disabled{opacity:.55}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--l);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .pill.w{background:color-mix(in srgb,var(--y) 35%,transparent)}
 .pill.r{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
 .lock{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--m);margin-top:10px}
 .lock svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
-</style>
-<style>
-.stars.pick{gap:6px}
 .wait{display:grid;place-items:center;min-height:60%;color:var(--m)}
 .wait i{width:36px;height:36px;border-radius:50%;border:4px solid var(--l);border-top-color:var(--c);animation:spin 1s linear infinite;display:block;margin:0 auto 10px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn:disabled{opacity:.55}
 .setup ol{padding-inline-start:20px;margin:8px 0 0}
 .setup li{margin:6px 0}
 .icb{padding:8px 10px;display:grid;place-items:center}
@@ -71,29 +68,21 @@ main{flex:1;overflow-y:auto;padding:4px 16px 24px}
 .sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--l)}
 .sw button.on{box-shadow:0 0 0 3px var(--ink)}
-.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;flex:none}
-.btn.danger{background:#d93636;color:#fff;border-color:transparent}
+.sw button.auto{width:auto;border-radius:24px;padding:0 14px;background:var(--k);font-weight:600;font-size:14px}
 .bub[data-msg]{cursor:pointer}
 .bub em{font-style:normal;opacity:.75;font-size:12px}
-.sw button.auto{width:auto;border-radius:24px;padding:0 14px;background:var(--k);font-weight:600;font-size:14px}
-</style>
-<div class="app" id="app">
-<header class="top" id="top"></header>
-<style>
 .login{display:flex;flex-direction:column;min-height:100%;margin:-4px -16px -24px}
 .lhead{background:var(--c);color:#fff;padding:44px 24px 70px;position:relative;overflow:hidden}
 .lhead svg.big{position:absolute;inset-inline-start:-30px;bottom:-40px;width:200px;height:200px;opacity:.18}
 .lhead h1{font-size:52px;direction:ltr;text-align:right}
 .lhead p{margin:6px 0 0;font-size:17px;max-width:22em}
 .lbody{padding:0 16px 24px;margin-top:-44px;position:relative}
-.demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.demo button{border:1px solid var(--l);background:var(--bg);border-radius:12px;padding:8px 12px;font-size:14px;min-height:44px;text-align:start}
-.demo b{display:block;font-size:13px;color:var(--m);font-weight:500}
 .err{color:var(--c);font-size:14px;min-height:1.4em;margin-top:6px}
 .hero{position:relative;background:var(--n);color:#fff;border-radius:26px;padding:18px;display:flex;gap:14px;align-items:center;overflow:hidden}
 .hero::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:#ffffff1f}
 .kid{width:84px;height:84px;flex:none;position:relative;z-index:1;animation:bob 3s ease-in-out infinite}
 .kid.sm{width:46px;height:46px;animation:none}
+img.kid{border-radius:50%;object-fit:cover;border:3px solid #ffd75e;background:#ffd75e}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .hero h1{font-size:30px}
 .hero p{margin:2px 0 0;opacity:.92;font-size:14px}
@@ -116,7 +105,8 @@ main{flex:1;overflow-y:auto;padding:4px 16px 24px}
 .sched{display:grid;grid-template-columns:auto 1fr;gap:0 14px}
 .sched b{font:800 20px/1.6 "Baloo Bhaijaan 2";color:var(--s);text-align:end;white-space:nowrap}
 .sched span{border-bottom:1px solid var(--l);padding:6px 0}
-.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
 .paytop{background:var(--ink);color:var(--bg);border-radius:26px;padding:20px}
 .paytop b{display:block;font:800 clamp(34px,10vw,44px)/1.1 "Baloo Bhaijaan 2"}
 .paytop span{opacity:.75;font-size:14px}
@@ -133,16 +123,12 @@ main{flex:1;overflow-y:auto;padding:4px 16px 24px}
 input,textarea,select{width:100%;font-size:16px;border:1px solid var(--l);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 label.chk{display:flex;gap:8px;align-items:center;font-weight:500}
-label.chk input{width:22px;min-height:22px}
+label.chk input{width:22px;min-height:22px;flex:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:14px}
 .chips button{flex:none;border:1px solid var(--l);background:var(--k);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .reply{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:14px}
-</style>
-<main id="v"></main>
-<div id="sendbar"></div>
-<style>
 nav{display:flex;border-top:1px solid var(--l);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
 nav:empty{display:none}
 nav button{flex:1;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;color:var(--m);min-height:56px;position:relative}
@@ -159,7 +145,23 @@ nav i{position:absolute;top:6px;inset-inline-end:calc(50% - 20px);background:var
 .code{font:600 18px/1.4 ui-monospace,monospace;direction:ltr;text-align:center;background:var(--k);border:1px dashed var(--m);border-radius:12px;padding:10px;margin:8px 0}
 .toast{position:absolute;left:16px;right:16px;bottom:80px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;z-index:9;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
+.banner{background:color-mix(in srgb,var(--c) 14%,var(--k));border:1px solid var(--c);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.legal h4{margin:14px 0 4px;font-size:16px;color:var(--c)}
+.legal p{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.photo-prev{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--l);background:var(--k);display:block;margin:8px auto}
+.att-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.att-grid button{border:2px solid var(--l);background:var(--k);border-radius:12px;padding:10px 6px;font-weight:600;font-size:14px}
+.att-grid button.on-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--k));color:var(--ok)}
+.att-grid button.on-no{border-color:#d93636;background:color-mix(in srgb,#d93636 15%,var(--k));color:#d93636}
+.att-grid button.on-late{border-color:#d98a00;background:color-mix(in srgb,var(--y) 25%,var(--k));color:#b36b00}
 </style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="top" id="top"></header>
+<main id="v"></main>
+<div id="sendbar"></div>
 <nav id="nav"></nav>
 <div class="shade" id="shade"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -168,10 +170,11 @@ nav i{position:absolute;top:6px;inset-inline-end:calc(50% - 20px);background:var
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* ====== إعدادات Firebase: حط هنا القيم من Firebase Console ====== */
 const CFG={apiKey:"AIzaSyDxS5qUVrMKYkla5wyijR3MlLT9tlYndqw",authDomain:"my-kids-487af.firebaseapp.com",projectId:"my-kids-487af",storageBucket:"my-kids-487af.firebasestorage.app",messagingSenderId:"609193528553",appId:"1:609193528553:web:cf423a4af77813bf6b3478"};
-const OWNER_EMAIL="owner@mykids.app"; /* لازم يكون نفس الإيميل اللي في firestore.rules */
-const DOMAIN="mykids.app";             /* اسم الدخول laila يتحول لـ laila@mykids.app */
+const OWNER_EMAIL="owner@mykids.app";
+const DOMAIN="mykids.app";
+const OWNER_WA="962775176317";
+const OWNER_MAIL="mohamedeways34@gmail.com";
 </script>
 <script>
 {
@@ -179,7 +182,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const fd=(s,o)=>pd(s).toLocaleDateString('ar-EG',o||{weekday:'long',day:'numeric',month:'long'});
-const money=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
+const money=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const toEmail=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@'+DOMAIN};
 const okUser=u=>/^[a-z0-9._-]{3,30}$/.test(u);
@@ -189,12 +192,53 @@ const COLS=['#f2522f','#1f7fd8','#e0a000','#178a52','#7b4fd6','#e0457b'];
 const ready=!!window.firebase&&!CFG.apiKey.startsWith('PASTE');
 let auth=null,fs=null,sec=null,FV=null;
 if(ready){firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();sec=firebase.initializeApp(CFG,'sec');FV=firebase.firestore.FieldValue}
+
+/* توليد أيقونة التطبيق وملف PWA Manifest ديناميكياً */
+(()=>{try{
+ const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ x.fillStyle='#f2522f';x.beginPath();x.roundRect(0,0,512,512,115);x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(192,192,64,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(77,422);x.bezierCurveTo(77,332,128,281,192,281);x.bezierCurveTo(256,281,307,332,307,422);x.fill();
+ x.fillStyle='#ffc22e';x.beginPath();x.arc(352,243,49,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(269,422);x.bezierCurveTo(269,358,307,320,352,320);x.bezierCurveTo(397,320,435,358,435,422);x.fill();
+ const png=c.toDataURL('image/png');
+ const ai=$('#apple-icon');if(ai)ai.href=png;
+ const mf={name:'My Kids - إدارة الحضانات',short_name:'My Kids',start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffd75e',theme_color:'#f2522f',dir:'rtl',lang:'ar',icons:[{src:png,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ const blob=new Blob([JSON.stringify(mf)],{type:'application/manifest+json'});
+ const am=$('#app-manifest');if(am)am.href=URL.createObjectURL(blob);
+}catch(e){}})();
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(phase==='login'||phase==='app')render()});
+
+/* تصغير وضغط الصور لتناسب Firestore (أقل من 50KB) */
+function resizeImg(file,maxW=180,qual=0.72){
+ return new Promise((res,rej)=>{
+  if(!file)return res('');
+  const r=new FileReader();
+  r.onload=ev=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,maxW/Math.max(img.width,img.height));
+    const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);
+    res(cv.toDataURL('image/jpeg',qual));
+   };
+   img.onerror=rej;img.src=ev.target.result;
+  };
+  r.onerror=rej;r.readAsDataURL(file);
+ });
+}
+
 const GIRL='#e0559a',BOY='#2f80d8';
 const SW=[['pink','وردي','#e0559a'],['blue','أزرق','#2f80d8'],['orange','برتقالي','#f2522f'],['green','أخضر','#178a52'],['purple','بنفسجي','#7b4fd6']];
 let TH={mode:'auto',color:'auto'};
 try{const t=JSON.parse(localStorage.getItem('mykids-theme'));if(t&&t.mode)TH=t}catch(e){}
 const saveTH=()=>{try{localStorage.setItem('mykids-theme',JSON.stringify(TH))}catch(e){}};
 let S=null,phase=ready?'loading':'setup',tab='',sub='chat',addT='day',sel=null,pay=null,meth='insta',lerr='',unsub=null,chatK=null;
+let kidFilter='all',nurFilter='all',attSel='حاضر',tmpKidPhoto='',tmpEditKidPhoto=null,tmpNurLogo=null;
+
 const nRef=()=>fs.collection('nurseries').doc(S.n);
 const K=()=>S.role==='p'?S.kid:(S.kids||[]).find(k=>k.id===sel);
 const msg=e=>{const c=(e&&e.code)||'';
@@ -202,15 +246,23 @@ const msg=e=>{const c=(e&&e.code)||'';
  if(/email-already-in-use/.test(c))return 'اسم الدخول ده مستخدم، اختار غيره.';
  if(/weak-password/.test(c))return 'كلمة السر لازم 6 حروف على الأقل.';
  if(/too-many-requests/.test(c))return 'محاولات كتير، استنى شوية وجرّب تاني.';
- if(/permission-denied/.test(c))return 'مش مسموحلك تعمل ده.';
+ if(/permission-denied/.test(c))return 'مش مسموحلك تعمل ده (تأكد من حالة الحضانة أو الصلاحيات).';
  if(/unavailable|network/.test(c))return 'مفيش اتصال بالإنترنت.';
  return 'حصلت مشكلة'+(c?' ('+c+')':'')+'.'};
-const I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',kids:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 20c0-3 1.5-5 4-5"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+
+const I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',kids:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 20c0-3 1.5-5 4-5"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'};
 const ic=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
-const TABS={p:[['home','الرئيسية','home'],['grades','التقييم','star'],['nursery','الحضانة','cal'],['pay','المصاريف','card'],['talk','تواصل','chat']],
- a:[['kids','الأطفال','kids'],['add','إضافة','plus'],['pays','المدفوعات','card'],['fb','الشكاوي','flag'],['chat','الرسائل','chat']],o:[['nurs','الحضانات','home']]};
-const logoSvg='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--c)"/><circle cx="15" cy="15" r="5" fill="#fff"/><path d="M6 33c0-7 4-11 9-11s9 4 9 11z" fill="#fff"/><circle cx="27.5" cy="19" r="3.8" fill="var(--y)"/><path d="M21 33c0-5 3-8 6.5-8s6.5 3 6.5 8z" fill="var(--y)"/></svg>';
-const kidSvg=(g,c)=>'<svg class="kid'+(c?' '+c:'')+'" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd75e"/>'+(g==='f'?'<circle cx="24" cy="44" r="15" fill="#4a2a1a"/><circle cx="96" cy="44" r="15" fill="#4a2a1a"/>':'')+'<circle cx="60" cy="62" r="36" fill="#f6c69c"/><path d="'+(g==='f'?'M24 60c0-26 16-38 36-38s36 12 36 38c-8-14-20-20-36-20S32 46 24 60z':'M26 56c0-22 14-32 34-32s34 10 34 32c-10-10-22-14-34-14S36 46 26 56z')+'" fill="'+(g==='f'?'#4a2a1a':'#2b1d14')+'"/><circle cx="47" cy="64" r="4" fill="#1f1b2c"/><circle cx="73" cy="64" r="4" fill="#1f1b2c"/><circle cx="40" cy="76" r="6" fill="#f2522f" opacity=".35"/><circle cx="80" cy="76" r="6" fill="#f2522f" opacity=".35"/><path d="M50 80q10 9 20 0" stroke="#1f1b2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+(g==='f'?'<circle cx="34" cy="36" r="6" fill="#f2522f"/>':'')+'</svg>';
+const TABS={
+ p:[['home','الرئيسية','home'],['grades','التقييم','star'],['nursery','الحضانة','cal'],['pay','المصاريف','card'],['talk','تواصل','chat']],
+ a:[['kids','الأطفال','kids'],['add','إضافة','plus'],['pays','المدفوعات','card'],['fb','الشكاوي','flag'],['chat','الرسائل','chat']],
+ o:[['nurs','الحضانات','home'],['ofb','رسايل الحضانات','chat']]
+};
+
+const defaultLogoSvg='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--c)"/><circle cx="15" cy="15" r="5" fill="#fff"/><path d="M6 33c0-7 4-11 9-11s9 4 9 11z" fill="#fff"/><circle cx="27.5" cy="19" r="3.8" fill="var(--y)"/><path d="M21 33c0-5 3-8 6.5-8s6.5 3 6.5 8z" fill="var(--y)"/></svg>';
+const topLogo=()=>S&&S.nur&&S.nur.logo?'<img class="logo" src="'+esc(S.nur.logo)+'" alt="">':defaultLogoSvg;
+
+const kidAvatar=(k,c)=>k&&k.photo?'<img class="kid'+(c?' '+c:'')+'" src="'+esc(k.photo)+'" alt="">':'<svg class="kid'+(c?' '+c:'')+'" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd75e"/>'+(k&&k.g==='f'?'<circle cx="24" cy="44" r="15" fill="#4a2a1a"/><circle cx="96" cy="44" r="15" fill="#4a2a1a"/>':'')+'<circle cx="60" cy="62" r="36" fill="#f6c69c"/><path d="'+(k&&k.g==='f'?'M24 60c0-26 16-38 36-38s36 12 36 38c-8-14-20-20-36-20S32 46 24 60z':'M26 56c0-22 14-32 34-32s34 10 34 32c-10-10-22-14-34-14S36 46 26 56z')+'" fill="'+(k&&k.g==='f'?'#4a2a1a':'#2b1d14')+'"/><circle cx="47" cy="64" r="4" fill="#1f1b2c"/><circle cx="73" cy="64" r="4" fill="#1f1b2c"/><circle cx="40" cy="76" r="6" fill="#f2522f" opacity=".35"/><circle cx="80" cy="76" r="6" fill="#f2522f" opacity=".35"/><path d="M50 80q10 9 20 0" stroke="#1f1b2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+(k&&k.g==='f'?'<circle cx="34" cy="36" r="6" fill="#f2522f"/>':'')+'</svg>';
+
 const stars=v=>'<div class="stars" aria-label="'+v+' من 5">'+[5,4,3,2,1].map(i=>'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="'+(i<=v?'var(--y)':'var(--l)')+'"/></svg>').join('')+'</div>';
 const dateBox=s=>'<div class="date"><b>'+pd(s).toLocaleDateString('ar-EG',{day:'numeric'})+'</b><small>'+pd(s).toLocaleDateString('ar-EG',{month:'short'})+'</small></div>';
 const upcoming=()=>(S.events||[]).filter(e=>e.d>=today()).sort((a,b)=>a.d<b.d?-1:1);
@@ -220,83 +272,178 @@ const kidPick=()=>'<label for="ks">الطفل</label><select id="ks">'+S.kids.ma
 const arr=x=>Array.isArray(x)?x:[];
 const kidName=(id,fb)=>((S&&S.kids)||[]).find(k=>k.id===id)?.name||fb||'';
 const wait=t=>'<div class="wait"><div><i></i>'+(t||'جاري التحميل…')+'</div></div>';
+
+const ownerContactHtml=()=>'<div class="card" style="margin-top:12px"><b>تواصل مع إدارة المنصة (My Kids)</b><p class="mut" style="margin:4px 0 0">للاشتراك، إضافة حضانة جديدة، أو الدعم الفني:</p><div class="contact-box"><a class="btn wa sm" href="https://wa.me/'+OWNER_WA+'" target="_blank" rel="noopener">واتساب: <span dir="ltr">+962 77 517 6317</span></a><a class="btn ghost sm" href="mailto:'+OWNER_MAIL+'">إيميل الإدارة</a></div><div class="mut" style="margin-top:6px;font-size:12px" dir="ltr">'+OWNER_MAIL+'</div></div>';
+
+const installBannerHtml=()=>deferredPrompt?'<div class="card row" style="margin-top:12px;background:var(--bg)"><div><b>ثبّت تطبيق My Kids على موبايلك</b><div class="mut">وصول سريع من الشاشة الرئيسية</div></div><button class="btn alt sm" data-install>تثبيت</button></div>':'<div class="mut" style="font-size:12px;margin-top:10px;text-align:center">لتثبيت التطبيق على الموبايل: افتح قائمة المتصفح (⋮ أو المشاركة) واختر "إضافة إلى الشاشة الرئيسية".</div>';
+
+const legalTextHtml=()=>'<div class="legal"><h4>1. سياسة الخصوصية وحماية البيانات</h4><p>تطبيق <b>My Kids</b> مخصص لإدارة الحضانات والتواصل الآمن بين إدارة الحضانة وأولياء الأمور فقط.</p><p>• <b>عزل البيانات:</b> كل حضانة مستقلة تماماً، وكل ولي أمر يطّلع فقط على بيانات وتقارير وصور طفله المسجل.</p><p>• <b>الصور والملفات:</b> صور الأطفال وشعارات الحضانات تُستخدم حصراً داخل التطبيق لأغراض التعريف والتواصل التعليمي ولا تُشارك مع أي طرف ثالث.</p><p>• <b>الشكاوي:</b> يتيح التطبيق إرسال شكاوي أو مقترحات بدون إظهار اسم الطفل لإدارة الحضانة لضمان الشفافية.</p><h4>2. شروط الاستخدام</h4><p>• الحسابات تُنشأ وتُدار بواسطة إدارة الحضانة أو مالك المنصة، والمستخدم مسؤول عن الحفاظ على سرية بيانات دخوله.</p><p>• المنصة وسيلة تنظيم وتواصل؛ المعاملات المالية تتم مباشرة بين ولي الأمر والحضانة خارج التطبيق.</p><p>• يحق لإدارة المنصة إيقاف حساب أي حضانة تخالف الشروط أو تنتهي فترة اشتراكها لحين التجديد.</p><h4>3. التواصل والدعم</h4><p>للاستفسارات وحذف البيانات أو الدعم الفني: واتساب <span dir="ltr">+962775176317</span> أو البريد <span dir="ltr">'+OWNER_MAIL+'</span>.</p></div>';
+
+function openLegalSheet(){
+ $('#sheet').innerHTML='<div class="row"><h2 style="font-size:22px">الخصوصية وشروط الاستخدام</h2><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>'+legalTextHtml()+'<button class="btn wide" data-close>فهمت</button>';
+ $('#shade').classList.add('open');
+}
+
+function showConsentSheet(){
+ $('#sheet').innerHTML='<h2 style="font-size:22px">أهلاً بك في My Kids 👋</h2><p class="mut">قبل المتابعة، يرجى قراءة والموافقة على سياسة الخصوصية وشروط الاستخدام:</p><div style="max-height:46vh;overflow-y:auto;border:1px solid var(--l);border-radius:14px;padding:10px 12px;background:var(--k);margin:8px 0">'+legalTextHtml()+'</div><button class="btn wide" data-accept-terms>أوافق على الخصوصية والشروط</button>';
+ $('#shade').classList.add('open');
+}
+
+const isKidPaid=kidId=>{
+ const kf=(S.fees||[]).filter(f=>f.kid===kidId);
+ return kf.length>0 && kf.every(f=>f.paid);
+};
+const hasKidUnpaid=kidId=>(S.fees||[]).some(f=>f.kid===kidId && !f.paid);
+
 const V={
-setup(){return '<div class="card setup" style="margin-top:20px"><h2 style="font-size:24px">التطبيق محتاج يتربط بـ Firebase</h2><ol><li>اعمل مشروع في console.firebase.google.com وضيف Web app.</li><li>انسخ قيم firebaseConfig وحطها في أول الملف مكان PASTE.</li><li>فعّل Email/Password من Authentication، واعمل Firestore Database.</li><li>الصق ملف firestore.rules في تبويب Rules.</li><li>ضيف مستخدم owner@mykids.app من Authentication › Users.</li></ol></div>'},
+setup(){return '<div class="card setup" style="margin-top:20px"><h2 style="font-size:24px">التطبيق محتاج يتربط بـ Firebase</h2><ol><li>اعمل مشروع في console.firebase.google.com وضيف Web app.</li><li>انسخ قيم firebaseConfig وحطها في أول الملف مكان PASTE.</li></ol></div>'},
+
 login(){return '<div class="login"><div class="lhead"><svg class="big" viewBox="0 0 40 40"><circle cx="15" cy="15" r="5" fill="#fff"/><path d="M6 33c0-7 4-11 9-11s9 4 9 11z" fill="#fff"/><circle cx="27.5" cy="19" r="3.8" fill="#fff"/><path d="M21 33c0-5 3-8 6.5-8s6.5 3 6.5 8z" fill="#fff"/></svg><h1>My Kids</h1><p>كل حاجة عن ابنك في الحضانة، في مكان واحد.</p></div>'+
- '<div class="lbody"><form class="card" data-f="login" style="background:var(--bg)"><label for="lu">اسم المستخدم</label><input id="lu" autocomplete="username" dir="ltr" autocapitalize="none" required><label for="lp">كلمة السر</label><input id="lp" type="password" autocomplete="current-password" dir="ltr" required><div class="err">'+esc(lerr)+'</div><button class="btn wide" style="margin-top:4px">دخول</button>'+lock('كل ولي أمر بيشوف بيانات ابنه بس، وكل حضانة بتشوف أطفالها بس.')+'</form><p class="mut" style="margin-top:14px">اسم المستخدم وكلمة السر بتديهملك إدارة الحضانة.</p></div></div>'},
+ '<div class="lbody"><form class="card" data-f="login" style="background:var(--bg)"><label for="lu">اسم المستخدم</label><input id="lu" autocomplete="username" dir="ltr" autocapitalize="none" required><label for="lp">كلمة السر</label><input id="lp" type="password" autocomplete="current-password" dir="ltr" required><div class="err">'+esc(lerr)+'</div><button class="btn wide" style="margin-top:4px">دخول</button>'+lock('كل ولي أمر بيشوف بيانات ابنه بس، وكل حضانة بتشوف أطفالها بس.')+'<div style="text-align:center;margin-top:10px"><button type="button" class="btn ghost sm" data-legal>سياسة الخصوصية وشروط الاستخدام</button></div></form><p class="mut" style="margin-top:12px">اسم المستخدم وكلمة السر بتديهملك إدارة الحضانة.</p>'+ownerContactHtml()+installBannerHtml()+'</div></div>'},
+
 home(){const k=S.kid,n=S.nur,sum=S.fees.filter(f=>!f.paid&&!f.pend).reduce((a,f)=>a+f.a,0),nt=arr(k.notes)[0],e=upcoming()[0];
- return '<section class="hero">'+kidSvg(k.g)+'<div><h1>'+esc(k.name)+'</h1><p>'+esc(k.cls)+'</p></div></section>'+lock('بيانات '+esc(k.name)+' بتظهر ليك انت وإدارة '+esc(n.name)+' بس.')+
+ const paidAll=isKidPaid(k.id);
+ const attStatus=k.dayDate===today()?(k.att||arr(k.day).find(x=>x.k==='الحضور')?.v||''):'';
+ const attBadge=attStatus==='حاضر'?'<span class="pill ok">حاضر</span>':attStatus==='متأخر'?'<span class="pill w">متأخر</span>':attStatus==='غائب'?'<span class="pill r">غائب</span>':'';
+ return (n.status==='suspended'?'<div class="banner"><b>تنبيه من المنصة:</b> حساب الحضانة موقوف مؤقتاً. تواصل مع إدارة الحضانة.</div>':'')+
+ '<section class="hero">'+kidAvatar(k)+'<div><h1>'+esc(k.name)+' '+(paidAll?'<span title="مدفوع بالكامل">✓</span>':'')+'</h1><p>'+esc(k.cls)+' '+attBadge+'</p></div></section>'+lock('بيانات '+esc(k.name)+' بتظهر ليك انت وإدارة '+esc(n.name)+' بس.')+
  '<h2 class="h">تقرير النهارده</h2>'+(arr(k.day).length&&k.dayDate===today()?'<div class="day">'+k.day.map(x=>'<div><b>'+esc(x.k)+'</b><span>'+esc(x.v)+'</span></div>').join('')+'</div>':empty('الحضانة لسه منزّلتش تقرير النهارده.'))+
  (sum?'<button class="due" data-tab="pay"><span>مستحق عليك</span><b>'+money(sum)+'</b><em>ادفع دلوقتي</em></button>':'')+
  (nt?'<h2 class="h">آخر ملاحظة من المدرسة</h2><div class="card note"><div class="mut">'+esc(nt.by)+' · '+fd(nt.d)+'</div><p>'+esc(nt.t)+'</p></div>':'')+
  (e?'<h2 class="h">جاي قريب</h2><div class="card row">'+dateBox(e.d)+'<div><b>'+esc(e.t)+'</b><div class="mut">'+esc(e.x)+'</div></div></div>':'')},
+
 grades(){const k=S.kid;return '<h2 class="h">المستوى في المواد</h2>'+(arr(k.skills).length?'<div class="card list">'+k.skills.map(s=>'<div class="row"><div>'+esc(s.n)+'</div>'+stars(+s.v)+'</div>').join('')+'</div>':empty('لسه مفيش تقييم.'))+
  '<h2 class="h">نتايج الامتحانات</h2>'+(arr(k.exams).length?'<div class="list">'+k.exams.map(x=>'<div class="card"><div class="row"><div><b>'+esc(x.t)+'</b><div class="mut">'+fd(x.d)+'</div></div><b class="dsp nw" style="font-size:22px">'+esc(x.s)+' / '+esc(x.m)+'</b></div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,x.s/x.m*100))+'%"></i></div></div>').join('')+'</div>':empty('لسه مفيش امتحانات.'))+
  '<h2 class="h">ملاحظات المدرسين</h2>'+(arr(k.notes).length?'<div class="list">'+k.notes.map(n=>'<div class="card note"><div class="mut">'+esc(n.by)+' · '+fd(n.d)+'</div><p>'+esc(n.t)+'</p></div>').join('')+'</div>':empty('لسه مفيش ملاحظات.'))},
+
 nursery(){const n=S.nur,ev=upcoming();return '<h2 class="h">'+esc(n.name)+' · '+esc(n.area)+'</h2><h2 class="h">الفعاليات</h2>'+(ev.length?'<div class="list">'+ev.map(e=>'<div class="card row">'+dateBox(e.d)+'<div><b>'+esc(e.t)+'</b><div class="mut">'+esc(e.x)+'</div></div></div>').join('')+'</div>':empty('مفيش فعاليات جاية.'))+
  (arr(n.sched).length?'<h2 class="h">اليوم في الحضانة</h2><div class="card sched">'+n.sched.map(r=>'<b>'+esc(r.h)+'</b><span>'+esc(r.t)+'</span>').join('')+'</div>':'')+
  (arr(n.hours).length?'<h2 class="h">مواعيد الدوام</h2><div class="card list">'+n.hours.map(h=>'<div class="row"><div>'+esc(h.d)+'</div><b class="nw">'+esc(h.h)+'</b></div>').join('')+'</div>':'')+
  (arr(n.teachers).length?'<h2 class="h">المدرسين</h2><div class="list">'+n.teachers.map((t,i)=>'<div class="card row"><div class="av" style="background:'+COLS[i%6]+'">'+esc(String(t.n).replace(/^(مس|Miss|أ\.)\s*/,'')[0]||'')+'</div><div><b>'+esc(t.n)+'</b><div class="mut">'+esc(t.r)+'</div></div><button class="btn ghost" data-tab="talk">راسل</button></div>').join('')+'</div>':'')},
+
 pay(){const d=S.fees.filter(f=>!f.paid),sum=d.filter(f=>!f.pend).reduce((a,f)=>a+f.a,0),p=S.fees.filter(f=>f.paid);
  return '<section class="paytop"><span>إجمالي المستحق</span><b>'+money(sum)+'</b><span>ادفع بإنستاباي أو محفظة الموبايل، والحضانة بتأكد الاستلام</span></section>'+
  '<h2 class="h">مطلوب الدفع</h2>'+(d.length?'<div class="list">'+d.map(f=>'<div class="card row"><div><b>'+esc(f.t)+'</b><div class="mut">آخر ميعاد '+fd(f.due,{day:'numeric',month:'long'})+'</div><b class="nw">'+money(f.a)+'</b></div>'+(f.pend?'<span class="pill w">مستني تأكيد الحضانة</span>':'<button class="btn" data-pay="'+esc(f.id)+'">ادفع</button>')+'</div>').join('')+'</div>':empty('مفيش مصاريف مستحقة. شكرًا!'))+
- (p.length?'<h2 class="h">اتدفع قبل كده</h2><div class="list">'+p.map(f=>'<div class="card row"><div><b>'+esc(f.t)+'</b><div class="mut">'+money(f.a)+' · '+esc(f.how)+'</div></div><span class="pill ok">مدفوع</span></div>').join('')+'</div>':'')},
+ (p.length?'<h2 class="h">اتدفع قبل كده</h2><div class="list">'+p.map(f=>'<div class="card row"><div><b>'+esc(f.t)+'</b><div class="mut">'+money(f.a)+' · '+esc(f.how)+'</div></div><span class="pill ok">مدفوع ✓</span></div>').join('')+'</div>':'')},
+
 talk(){return '<div class="chips">'+[['chat','رسايل الحضانة'],['fb','اقتراحات وشكاوي']].map(x=>'<button data-sub="'+x[0]+'" class="'+(sub===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+(sub==='chat'?V.chat():V.pfb())},
+
 chat(){const k=K();if(!k)return empty('سجّل طفل الأول.');
  return (S.role==='a'?'<div style="margin-top:14px">'+kidPick()+'</div>':'')+'<h2 class="h">'+(S.role==='p'?esc(arr(S.nur.teachers)[0]?.n||'إدارة '+S.nur.name):'ولي أمر '+esc(k.name))+'</h2>'+
  (S.msgs===null?wait():S.msgs.length?'<div class="msgs">'+S.msgs.map(m=>{const me=(m.from==='p')===(S.role==='p');return '<div class="bub'+(me?' me':'')+'"'+(me||S.role==='a'?' data-msg="'+esc(m.id)+'" role="button" tabindex="0"':'')+'>'+esc(m.t)+'<small>'+(m.edited?'<em>اتعدّلت · </em>':'')+''+(m.at&&m.at.toDate?m.at.toDate().toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'بيتبعت…')+'</small></div>'}).join('')+'</div><p class="mut" style="text-align:center;margin-top:12px">دوس على رسالتك علشان تعدّلها أو تمسحها.</p>':empty('ابدأ المحادثة.'))},
+
 pfb(){return '<form class="card" data-f="fb" style="margin-top:14px"><label for="bt">النوع</label><select id="bt"><option>اقتراح</option><option>شكوى</option></select><label for="bx">اكتب رسالتك</label><textarea id="bx" rows="3" required></textarea><label class="chk"><input type="checkbox" id="ba">ابعتها من غير اسمي</label><button class="btn wide">إرسال للإدارة</button>'+lock('بتوصل لإدارة الحضانة بس، ومحدش من الأهالي التانيين يشوفها.')+'</form>'+
  '<h2 class="h">اللي بعته قبل كده</h2>'+(S.fb.length?'<div class="list">'+S.fb.map(fbCard).join('')+'</div>':empty('لسه مبعتش حاجة.'))},
+
 kids(){const n=S.nur,unpaid=S.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.a,0),open=S.fb.filter(b=>!b.reply).length;
- return '<section class="hero" style="display:block"><h1>'+esc(n.name)+'</h1><p>'+esc(n.area)+'</p><div class="stats"><div><b>'+S.kids.length.toLocaleString('ar-EG')+'</b><span>طفل</span></div><div><b>'+open.toLocaleString('ar-EG')+'</b><span>شكوى مفتوحة</span></div><div><b class="nw" style="font-size:18px">'+unpaid.toLocaleString('ar-EG')+'</b><span>ج.م مستحقة</span></div></div></section>'+
- '<h2 class="h">الأطفال</h2>'+(S.kids.length?'<div class="list">'+S.kids.map(k=>'<div class="card row">'+kidSvg(k.g,'sm')+'<div><b>'+esc(k.name)+'</b><div class="mut">'+esc(k.cls)+' · دخول: <span dir="ltr">'+esc(k.parentUser)+'</span></div></div><button class="btn ghost" data-editkid="'+esc(k.id)+'">تعديل</button></div>').join('')+'</div>':empty('لسه مفيش أطفال. سجّل أول طفل من تحت.'))+
- '<h2 class="h">تسجيل طفل جديد</h2><form class="card" data-f="kid"><label for="kn">اسم الطفل</label><input id="kn" required><div class="two"><div><label for="kc">الفصل</label><input id="kc" required placeholder="KG1"></div><div><label for="kg">النوع</label><select id="kg"><option value="m">ولد</option><option value="f">بنت</option></select></div></div><div class="two"><div><label for="ku">اسم دخول ولي الأمر</label><input id="ku" dir="ltr" autocapitalize="none" required placeholder="laila"></div><div><label for="kp">كلمة السر</label><input id="kp" dir="ltr" required minlength="6" placeholder="6 حروف على الأقل"></div></div><p class="mut">اسم الدخول بالإنجليزي من غير مسافات. ابعت الاسم وكلمة السر لولي الأمر.</p><button class="btn wide">تسجيل وإنشاء حساب</button></form>'},
-add(){const T=[['day','تقرير اليوم'],['note','ملاحظة'],['exam','درجة'],['skill','تقييم مادة'],['fee','مصاريف'],['event','فعالية']],k=K(),n=S.nur;
- const F={day:()=>'<form class="card" data-f="day">'+kidPick()+['الحضور','الأكل','النوم','المزاج'].map((l,i)=>'<label for="d'+i+'">'+l+'</label><input id="d'+i+'" value="'+esc(k.dayDate===today()?arr(k.day)[i]?.v||'':'')+'">').join('')+'<button class="btn wide">نشر التقرير</button></form>',
+ const filteredKids=S.kids.filter(k=>{
+  if(kidFilter==='paid')return isKidPaid(k.id);
+  if(kidFilter==='unpaid')return hasKidUnpaid(k.id);
+  if(kidFilter==='absent')return k.dayDate===today() && (k.att==='غائب' || arr(k.day).find(x=>x.k==='الحضور')?.v==='غائب');
+  return true;
+ });
+ return (n.ownerMsg?'<div class="banner"><b>رسالة من إدارة المنصة:</b><div style="margin-top:4px">'+esc(n.ownerMsg)+'</div></div>':'')+
+ (n.status==='suspended'?'<div class="banner" style="border-color:#d93636"><b>الحساب موقوف:</b> لن تتمكن من إضافة أو تعديل البيانات حتى تفعيل الاشتراك.</div>':'')+
+ '<section class="hero" style="display:block"><h1>'+esc(n.name)+'</h1><p>'+esc(n.area)+'</p><div class="stats"><div><b>'+S.kids.length.toLocaleString('ar-EG')+'</b><span>طفل</span></div><div><b>'+open.toLocaleString('ar-EG')+'</b><span>شكوى مفتوحة</span></div><div><b class="nw" style="font-size:18px">'+unpaid.toLocaleString('ar-EG')+'</b><span>ج.م مستحقة</span></div></div></section>'+
+ '<div class="chips">'+[['all','الكل ('+S.kids.length+')'],['paid','دافع ✓'],['unpaid','مدفعش'],['absent','غايب النهارده']].map(x=>'<button data-kf="'+x[0]+'" class="'+(kidFilter===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<h2 class="h">الأطفال</h2>'+(filteredKids.length?'<div class="list">'+filteredKids.map(k=>{
+  const paid=isKidPaid(k.id);
+  const att=k.dayDate===today()?(k.att||arr(k.day).find(x=>x.k==='الحضور')?.v||''):'';
+  const attTag=att==='غائب'?'<span class="pill r">غائب</span>':att==='متأخر'?'<span class="pill w">متأخر</span>':att==='حاضر'?'<span class="pill ok">حاضر</span>':'';
+  return '<div class="card row">'+kidAvatar(k,'sm')+'<div><b>'+esc(k.name)+' '+(paid?'<span class="pill ok" title="مدفوع">✓</span>':'')+' '+attTag+'</b><div class="mut">'+esc(k.cls)+' · دخول: <span dir="ltr">'+esc(k.parentUser)+'</span>'+(k.phone?' · <span dir="ltr">'+esc(k.phone)+'</span>':'')+'</div></div><button class="btn ghost sm" data-editkid="'+esc(k.id)+'">تعديل</button></div>';
+ }).join('')+'</div>':empty('مفيش أطفال في التصنيف ده.'))+
+ '<h2 class="h">تسجيل طفل جديد</h2><form class="card" data-f="kid"><label for="kn">اسم الطفل</label><input id="kn" required><div class="two"><div><label for="kc">الفصل</label><input id="kc" required placeholder="KG1"></div><div><label for="kg">النوع</label><select id="kg"><option value="m">ولد</option><option value="f">بنت</option></select></div></div><label for="kph">رقم واتساب ولي الأمر (اختياري للتذكير)</label><input id="kph" type="tel" dir="ltr" placeholder="2010xxxxxxxx أو 9627xxxxxxxx"><label for="kimg">صورة الطفل (اختياري)</label><input id="kimg" type="file" accept="image/*">'+(tmpKidPhoto?'<img class="photo-prev" src="'+tmpKidPhoto+'" alt="">':'')+'<div class="two"><div><label for="ku">اسم دخول ولي الأمر</label><input id="ku" dir="ltr" autocapitalize="none" required placeholder="laila"></div><div><label for="kp">كلمة السر</label><input id="kp" dir="ltr" required minlength="6" placeholder="6 حروف على الأقل"></div></div><p class="mut">اسم الدخول بالإنجليزي من غير مسافات.</p><button class="btn wide">تسجيل وإنشاء حساب</button></form>'},
+
+add(){const T=[['day','تقرير اليوم والحضور'],['note','ملاحظة'],['exam','درجة'],['skill','تقييم مادة'],['fee','مصاريف'],['event','فعالية']],k=K(),n=S.nur;
+ const curAtt=k&&k.dayDate===today()?(k.att||arr(k.day).find(x=>x.k==='الحضور')?.v||'حاضر'):attSel;
+ const F={
+  day:()=>'<form class="card" data-f="day">'+kidPick()+'<label>حالة الحضور النهارده</label><div class="att-grid">'+[['حاضر','on-ok'],['متأخر','on-late'],['غائب','on-no']].map(st=>'<button type="button" data-att="'+st[0]+'" class="'+(curAtt===st[0]?st[1]:'')+'">'+st[0]+'</button>').join('')+'</div>'+['الأكل','النوم','المزاج'].map((l,i)=>{const existing=k.dayDate===today()?arr(k.day).find(x=>x.k===l)?.v||'':'';return '<label for="d'+i+'">'+l+'</label><input id="d'+i+'" value="'+esc(existing)+'">'}).join('')+'<button class="btn wide">نشر التقرير</button></form>',
   note:()=>'<form class="card" data-f="note">'+kidPick()+'<label for="nb">من</label><input id="nb" value="'+esc(arr(n.teachers)[0]?.n||'إدارة الحضانة')+'"><label for="nt">الملاحظة</label><textarea id="nt" rows="3" required></textarea><button class="btn wide">إرسال لولي الأمر</button></form>',
   exam:()=>'<form class="card" data-f="exam">'+kidPick()+'<label for="et">اسم الامتحان</label><input id="et" required><div class="two"><div><label for="es">الدرجة</label><input id="es" type="number" min="0" required></div><div><label for="em">من</label><input id="em" type="number" min="1" value="10" required></div></div><button class="btn wide">إضافة الدرجة</button></form>',
   skill:()=>'<form class="card" data-f="skill">'+kidPick()+'<label for="sn">المادة</label><input id="sn" required list="sl"><datalist id="sl">'+arr(k.skills).map(s=>'<option value="'+esc(s.n)+'">').join('')+'</datalist><label for="sv">التقييم</label><select id="sv">'+[5,4,3,2,1].map(v=>'<option value="'+v+'">'+v+' من 5</option>').join('')+'</select><button class="btn wide">حفظ التقييم</button></form>',
-  fee:()=>'<form class="card" data-f="fee">'+kidPick()+'<label for="ft">البند</label><input id="ft" required placeholder="مثلًا: باص شهر يناير"><div class="two"><div><label for="fa">المبلغ (ج.م)</label><input id="fa" type="number" min="1" required></div><div><label for="fdu">آخر ميعاد</label><input id="fdu" type="date" required value="'+today()+'"></div></div><button class="btn wide">إضافة المصاريف</button></form>',
-  event:()=>'<form class="card" data-f="event"><label for="vt">اسم الفعالية</label><input id="vt" required><label for="vd">التاريخ</label><input id="vd" type="date" required value="'+today()+'"><label for="vx">التفاصيل</label><input id="vx"><button class="btn wide">نشر لكل أهالي الحضانة</button></form>',
-  info:()=>'<form class="card" data-f="info" hidden><div class="two"><div><label for="ii">عنوان إنستاباي</label><input id="ii" dir="ltr" value="'+esc(n.insta)+'"></div><div><label for="iw">رقم المحفظة</label><input id="iw" dir="ltr" value="'+esc(n.wallet)+'"></div></div><p class="mut">في الخانات اللي جاية: كل سطر لوحده، وافصل بعلامة |</p><label for="ih">مواعيد الدوام (اليوم | الميعاد)</label><textarea id="ih" rows="3">'+esc(arr(n.hours).map(x=>x.d+' | '+x.h).join('\n'))+'</textarea><label for="is">جدول اليوم (الساعة | النشاط)</label><textarea id="is" rows="5">'+esc(arr(n.sched).map(x=>x.h+' | '+x.t).join('\n'))+'</textarea><label for="it">المدرسين (الاسم | المادة)</label><textarea id="it" rows="4">'+esc(arr(n.teachers).map(x=>x.n+' | '+x.r).join('\n'))+'</textarea><button class="btn wide">حفظ</button></form>'};
+  fee:()=>'<form class="card" data-f="fee">'+kidPick()+'<label for="ft">البند</label><input id="ft" required placeholder="مثلًا: مصاريف شهر يناير"><div class="two"><div><label for="fa">المبلغ (ج.م)</label><input id="fa" type="number" min="1" required></div><div><label for="fdu">آخر ميعاد</label><input id="fdu" type="date" required value="'+today()+'"></div></div><button class="btn wide">إضافة المصاريف</button></form>',
+  event:()=>'<form class="card" data-f="event"><label for="vt">اسم الفعالية</label><input id="vt" required><label for="vd">التاريخ</label><input id="vd" type="date" required value="'+today()+'"><label for="vx">التفاصيل</label><input id="vx"><button class="btn wide">نشر لكل أهالي الحضانة</button></form>'
+ };
  const L={note:()=>itemList('الملاحظات السابقة',arr(k.notes).map((x,i)=>item(esc(x.t),esc(x.by)+' · '+fd(x.d,{day:'numeric',month:'short'}),'data-ed="note" data-key="'+i+'"'))),
   exam:()=>itemList('الدرجات السابقة',arr(k.exams).map((x,i)=>item(esc(x.t),esc(x.s)+' / '+esc(x.m)+' · '+fd(x.d,{day:'numeric',month:'short'}),'data-ed="exam" data-key="'+i+'"'))),
   fee:()=>itemList('مصاريف '+esc(k.name),S.fees.filter(f=>f.kid===k.id).map(f=>item(esc(f.t),money(f.a)+' · '+feeState(f),'data-ed="fee" data-key="'+esc(f.id)+'"'))),
   event:()=>itemList('كل الفعاليات',S.events.slice().sort((a,b)=>a.d<b.d?1:-1).map(e=>item(esc(e.t),fd(e.d,{day:'numeric',month:'short'})+(e.x?' · '+esc(e.x):''),'data-ed="event" data-key="'+esc(e.id)+'"')))};
  const needKid=addT!=='event';
  return '<div class="chips">'+T.map(t=>'<button data-addt="'+t[0]+'" class="'+(addT===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div style="margin-top:12px">'+(k||!needKid?F[addT]()+(L[addT]?L[addT]():''):empty('سجّل طفل الأول من تبويب الأطفال.'))+'</div>'},
+
 settings(){return '<h2 class="h" style="font-size:28px">الإعدادات</h2>'+
  '<h2 class="h">الحساب</h2><div class="card"><div class="mut">اسم الدخول</div><b dir="ltr">'+esc(S.user)+'</b></div>'+
- '<form class="card" data-f="pw" style="margin-top:10px"><b>تغيير كلمة السر</b><label for="pw0">كلمة السر الحالية</label><input id="pw0" type="password" required autocomplete="current-password" dir="ltr"><label for="pw1">كلمة السر الجديدة</label><input id="pw1" type="password" required minlength="6" autocomplete="new-password" dir="ltr" placeholder="6 حروف على الأقل"><label for="pw2">اكتب الجديدة تاني</label><input id="pw2" type="password" required minlength="6" autocomplete="new-password" dir="ltr"><button class="btn wide">تغيير كلمة السر</button></form>'+
- '<h2 class="h">السمة</h2>'+themeBlock()+
- (S.role==='a'?'<h2 class="h">بيانات الحضانة</h2>'+infoForm(S.nur)+'<p class="mut">ولو ولي أمر نسي كلمة السر: من تبويب الأطفال دوس "تعديل" جنب الطفل، وغيّر دخول ولي الأمر.</p>':'')+
+ (S.role!=='p'?'<form class="card" data-f="pw" style="margin-top:10px"><b>تغيير كلمة السر</b><label for="pw0">كلمة السر الحالية</label><input id="pw0" type="password" required autocomplete="current-password" dir="ltr"><label for="pw1">كلمة السر الجديدة</label><input id="pw1" type="password" required minlength="6" autocomplete="new-password" dir="ltr" placeholder="6 حروف على الأقل"><label for="pw2">اكتب الجديدة تاني</label><input id="pw2" type="password" required minlength="6" autocomplete="new-password" dir="ltr"><button class="btn wide">تغيير كلمة السر</button></form>':'<p class="mut" style="margin-top:8px">لتغيير كلمة السر الخاصة بولي الأمر، يرجى التواصل مع إدارة الحضانة.</p>')+
+ '<h2 class="h">السمة والمظهر</h2>'+themeBlock()+
+ (S.role==='a'?'<h2 class="h">بيانات وشعار الحضانة</h2>'+infoForm(S.nur)+'<h2 class="h">تواصل مع صاحب المنصة</h2><form class="card" data-f="ownerfb"><label for="ofm">اكتب رسالتك أو استفسارك لإدارة My Kids</label><textarea id="ofm" rows="3" required placeholder="مثال: تجديد الاشتراك، طلب ميزة، أو مشكلة فنية..."></textarea><button class="btn alt wide">إرسال لصاحب المنصة</button></form>':'')+
  (S.role==='o'?'<p class="mut">ولو إدارة حضانة نسيت كلمة السر: من صفحة الحضانات دوس "تعديل" جنب الحضانة.</p>':'')+
- '<button class="btn ghost wide" data-out style="margin-top:24px">تسجيل الخروج</button>'},
+ '<h2 class="h">الدعم والخصوصية</h2>'+ownerContactHtml()+
+ '<div class="two" style="margin-top:10px"><button class="btn ghost" data-legal>الخصوصية والشروط</button>'+(deferredPrompt?'<button class="btn alt" data-install>تثبيت التطبيق</button>':'<div></div>')+'</div>'+
+ '<button class="btn ghost wide" data-out style="margin-top:20px">تسجيل الخروج</button>'},
+
 pays(){const all=S.fees.slice().sort((a,b)=>(a.paid?2:a.pend?0:1)-(b.paid?2:b.pend?0:1)),got=all.filter(f=>f.paid).reduce((a,f)=>a+f.a,0);
- return '<section class="paytop"><span>اتحصّل</span><b>'+money(got)+'</b></section><h2 class="h">كل المصاريف</h2>'+(all.length?'<div class="list">'+all.map(f=>'<div class="card row"><div><b>'+esc(kidName(f.kid,f.kidName))+'</b><div class="mut">'+esc(f.t)+' · '+money(f.a)+(f.how?' · '+esc(f.how):'')+'</div></div>'+(f.paid?'<span class="pill ok">مدفوع</span>':f.pend?'<button class="btn alt sm" data-ok="'+esc(f.id)+'">تأكيد</button>':'<span class="pill">لسه</span>')+'<button class="btn ghost sm" data-ed="fee" data-key="'+esc(f.id)+'">تعديل</button></div>').join('')+'</div>':empty('مفيش مصاريف.'))},
+ return '<section class="paytop"><span>اتحصّل</span><b>'+money(got)+'</b></section><h2 class="h">كل المصاريف</h2>'+(all.length?'<div class="list">'+all.map(f=>{
+  const kidObj=(S.kids||[]).find(x=>x.id===f.kid);
+  const kName=kidName(f.kid,f.kidName);
+  const rawPhone=kidObj&&kidObj.phone?String(kidObj.phone).replace(/[^0-9]/g,''):'';
+  const waText=encodeURIComponent('أهلاً ولي أمر '+kName+'، نذكّركم بسداد ('+f.t+') بقيمة '+f.a+' ج.م لدى '+S.nur.name+'. شكراً لتعاونكم.');
+  const waLink=rawPhone?'https://wa.me/'+rawPhone+'?text='+waText:'https://api.whatsapp.com/send?text='+waText;
+  return '<div class="card"><div class="row"><div><b>'+esc(kName)+'</b><div class="mut">'+esc(f.t)+' · '+money(f.a)+(f.how?' · '+esc(f.how):'')+'</div></div>'+(f.paid?'<span class="pill ok">مدفوع ✓</span>':f.pend?'<button class="btn alt sm" data-ok="'+esc(f.id)+'">تأكيد</button>':'<span class="pill">لسه</span>')+'<button class="btn ghost sm" data-ed="fee" data-key="'+esc(f.id)+'">تعديل</button></div>'+(!f.paid?'<div style="margin-top:8px;display:flex;justify-content:flex-end"><a class="btn wa sm" href="'+waLink+'" target="_blank" rel="noopener">ابعت واتساب</a></div>':'')+'</div>';
+ }).join('')+'</div>':empty('مفيش مصاريف.'))},
+
 fb(){const l=S.fb.slice().sort((a,b)=>(a.reply?1:0)-(b.reply?1:0));
  return '<h2 class="h">الاقتراحات والشكاوي</h2>'+(l.length?'<div class="list">'+l.map(b=>fbCard(b)+(b.reply?'':'<form class="card" data-f="re" data-id="'+esc(b.id)+'" style="margin-top:-6px"><label for="r-'+esc(b.id)+'">الرد</label><textarea id="r-'+esc(b.id)+'" rows="2" required></textarea><button class="btn alt wide">إرسال الرد</button></form>')).join('')+'</div>':empty('مفيش رسايل.'))},
-nurs(){const N=S.nurs||[];return '<section class="hero" style="display:block;--n:var(--ink)"><h1>المنصة</h1><p>My Kids</p><div class="stats"><div><b>'+N.length.toLocaleString('ar-EG')+'</b><span>حضانة</span></div><div><b>'+N.reduce((a,n)=>a+(n.kidsCount||0),0).toLocaleString('ar-EG')+'</b><span>طفل</span></div></div></section>'+
- '<h2 class="h">الحضانات</h2>'+(N.length?'<div class="list">'+N.map(n=>'<div class="card row"><div class="av" style="background:'+esc(n.col)+'">'+esc(String(n.name).replace('حضانة ','')[0]||'')+'</div><div><b>'+esc(n.name)+'</b><div class="mut">'+esc(n.area)+' · '+(n.kidsCount||0).toLocaleString('ar-EG')+' طفل · إدارة: <span dir="ltr">'+esc(n.adminUser)+'</span></div></div><button class="btn ghost sm" data-ednur="'+esc(n.id)+'">تعديل</button></div>').join('')+'</div>':empty('لسه مفيش حضانات. ضيف أول حضانة.'))+
- lock('صاحب المنصة بيشوف أعداد بس، مش بيانات الأطفال.')+
- '<h2 class="h">إضافة حضانة جديدة</h2><form class="card" data-f="nur"><label for="nn">اسم الحضانة</label><input id="nn" required><label for="na">المنطقة</label><input id="na" required><div class="two"><div><label for="nu">اسم دخول الإدارة</label><input id="nu" dir="ltr" autocapitalize="none" required></div><div><label for="np">كلمة السر</label><input id="np" dir="ltr" required minlength="6"></div></div><button class="btn wide">إضافة الحضانة</button></form>'}
+
+nurs(){const N=S.nurs||[];
+ const filteredN=N.filter(n=>{
+  if(nurFilter==='paid')return n.sub==='paid';
+  if(nurFilter==='unpaid')return n.sub!=='paid';
+  if(nurFilter==='suspended')return n.status==='suspended';
+  return true;
+ });
+ return '<section class="hero" style="display:block;--n:var(--ink)"><h1>المنصة</h1><p>My Kids</p><div class="stats"><div><b>'+N.length.toLocaleString('ar-EG')+'</b><span>حضانة</span></div><div><b>'+N.reduce((a,n)=>a+(n.kidsCount||0),0).toLocaleString('ar-EG')+'</b><span>طفل</span></div><div><b>'+N.filter(n=>n.sub==='paid').length.toLocaleString('ar-EG')+'</b><span>دافعة</span></div></div></section>'+
+ '<div class="chips">'+[['all','الكل ('+N.length+')'],['paid','دافع ✓'],['unpaid','مدفعش'],['suspended','موقوفة']].map(x=>'<button data-nf="'+x[0]+'" class="'+(nurFilter===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<h2 class="h">الحضانات</h2>'+(filteredN.length?'<div class="list">'+filteredN.map(n=>{
+  const isSusp=n.status==='suspended';
+  const isPaid=n.sub==='paid';
+  return '<div class="card"><div class="row"><div class="av" style="background:'+esc(n.col||'#f2522f')+'">'+(n.logo?'<img src="'+esc(n.logo)+'" alt="">':esc(String(n.name).replace('حضانة ','')[0]||''))+'</div><div><b>'+esc(n.name)+' '+(isPaid?'<span class="pill ok">دافع ✓</span>':'<span class="pill w">مدفعش</span>')+' '+(isSusp?'<span class="pill r">موقوفة</span>':'')+'</b><div class="mut">'+esc(n.area)+' · '+(n.kidsCount||0).toLocaleString('ar-EG')+' طفل · <span dir="ltr">'+esc(n.adminUser)+'</span></div></div><button class="btn ghost sm" data-ednur="'+esc(n.id)+'">إدارة</button></div></div>';
+ }).join('')+'</div>':empty('مفيش حضانات في التصنيف ده.'))+
+ lock('صاحب المنصة بيشوف أعداد وبيانات الحضانات فقط، وليس بيانات الأطفال.')+
+ '<h2 class="h">إضافة حضانة جديدة</h2><form class="card" data-f="nur"><label for="nn">اسم الحضانة</label><input id="nn" required><label for="na">المنطقة</label><input id="na" required><div class="two"><div><label for="nu">اسم دخول الإدارة</label><input id="nu" dir="ltr" autocapitalize="none" required></div><div><label for="np">كلمة السر</label><input id="np" dir="ltr" required minlength="6"></div></div><button class="btn wide">إضافة الحضانة</button></form>'},
+
+ofb(){const L=(S.ownerfb||[]).slice().sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+ return '<h2 class="h">رسايل الحضانات للأونر</h2>'+(L.length?'<div class="list">'+L.map(m=>'<div class="card"><div class="row"><b>'+esc(m.nurName||'حضانة')+'</b><span class="mut">'+esc(m.d||'')+'</span><button class="btn ghost sm" data-delofb="'+esc(m.id)+'">مسح</button></div><p style="margin:8px 0 0">'+esc(m.t)+'</p></div>').join('')+'</div>':empty('مفيش رسايل من الحضانات حالياً.'))}
 };
-function infoForm(n){return '<form class="card" data-f="info"><div class="two"><div><label for="ii">عنوان إنستاباي</label><input id="ii" dir="ltr" value="'+esc(n.insta)+'"></div><div><label for="iw">رقم المحفظة</label><input id="iw" dir="ltr" value="'+esc(n.wallet)+'"></div></div><p class="mut">في الخانات اللي جاية: كل سطر لوحده، وافصل بعلامة |</p><label for="ih">مواعيد الدوام (اليوم | الميعاد)</label><textarea id="ih" rows="3">'+esc(arr(n.hours).map(x=>x.d+' | '+x.h).join('\n'))+'</textarea><label for="is">جدول اليوم (الساعة | النشاط)</label><textarea id="is" rows="5">'+esc(arr(n.sched).map(x=>x.h+' | '+x.t).join('\n'))+'</textarea><label for="it">المدرسين (الاسم | المادة)</label><textarea id="it" rows="4">'+esc(arr(n.teachers).map(x=>x.n+' | '+x.r).join('\n'))+'</textarea><button class="btn wide">حفظ بيانات الحضانة</button></form>'}
+
+function infoForm(n){
+ const curLogo=tmpNurLogo!==null?tmpNurLogo:(n.logo||'');
+ return '<form class="card" data-f="info"><label for="nlogo">شعار الحضانة (صورة)</label><input id="nlogo" type="file" accept="image/*">'+(curLogo?'<img class="photo-prev" src="'+esc(curLogo)+'" alt="">':'')+'<label>لون الحضانة</label><div class="sw">'+COLS.map(c=>'<button type="button" data-ncol="'+c+'" class="'+((n.col||'#f2522f')===c?'on':'')+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')+'</div><input type="hidden" id="ncolv" value="'+esc(n.col||'#f2522f')+'"><div class="two"><div><label for="ii">عنوان إنستاباي</label><input id="ii" dir="ltr" value="'+esc(n.insta)+'"></div><div><label for="iw">رقم المحفظة</label><input id="iw" dir="ltr" value="'+esc(n.wallet)+'"></div></div><p class="mut">في الخانات اللي جاية: كل سطر لوحده، وافصل بعلامة |</p><label for="ih">مواعيد الدوام (اليوم | الميعاد)</label><textarea id="ih" rows="3">'+esc(arr(n.hours).map(x=>x.d+' | '+x.h).join('\n'))+'</textarea><label for="is">جدول اليوم (الساعة | النشاط)</label><textarea id="is" rows="5">'+esc(arr(n.sched).map(x=>x.h+' | '+x.t).join('\n'))+'</textarea><label for="it">المدرسين (الاسم | المادة)</label><textarea id="it" rows="4">'+esc(arr(n.teachers).map(x=>x.n+' | '+x.r).join('\n'))+'</textarea><button class="btn wide">حفظ بيانات الحضانة</button></form>'}
+
 function themeBlock(){const autoLbl=S&&S.role==='p'?'حسب الطفل':S&&S.role==='a'?'لون الحضانة':'تلقائي';
  return '<div class="card"><label style="margin-top:0">الوضع</label><div class="opts">'+[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(x=>'<button data-tm="'+x[0]+'" class="'+(TH.mode===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
  '<label>اللون</label><div class="sw"><button class="auto'+(TH.color==='auto'?' on':'')+'" data-tc="auto">'+autoLbl+'</button>'+SW.map(x=>'<button data-tc="'+x[0]+'" class="'+(TH.color===x[0]?'on':'')+'" style="background:'+x[2]+'" aria-label="'+x[1]+'"></button>').join('')+'</div>'+
  (S&&S.role==='p'?'<p class="mut" style="margin:12px 0 0">"حسب الطفل": وردي للبنات وأزرق للولاد.</p>':'')+'<p class="mut" style="margin:6px 0 0">السمة بتتحفظ على الموبايل ده بس.</p></div>'}
+
 const item=(main,sub,attrs)=>'<div class="card row"><div><b>'+main+'</b><div class="mut">'+sub+'</div></div><button class="btn ghost sm" '+attrs+'>تعديل</button></div>';
 const itemList=(title,items)=>'<h2 class="h">'+title+'</h2>'+(items.length?'<div class="list">'+items.join('')+'</div>':empty('لسه مفيش حاجة.'));
-const feeState=f=>f.paid?'مدفوع':f.pend?'مستني تأكيد':'لسه';
-function fbCard(b){return '<div class="card"><div class="row"><span class="pill '+(b.ty==='شكوى'?'r':'w')+'">'+esc(b.ty)+'</span><div class="mut">'+(S.role==='a'?(b.anon?'ولي أمر (من غير اسم)':'ولي أمر '+esc(kidName(b.kid,b.kidName)))+' · ':'')+fd(b.d,{day:'numeric',month:'long'})+'</div>'+(b.reply?'<span class="pill ok">اترد</span>':'<span class="pill">جديدة</span>')+'</div><p style="margin:8px 0 0">'+esc(b.t)+'</p>'+(b.reply?'<div class="reply"><b>رد الإدارة:</b> '+esc(b.reply)+'</div>':'')+'</div>'}
+const feeState=f=>f.paid?'مدفوع ✓':f.pend?'مستني تأكيد':'لسه';
+function fbCard(b){const isAnon=b.anon||!b.kid;return '<div class="card"><div class="row"><span class="pill '+(b.ty==='شكوى'?'r':'w')+'">'+esc(b.ty)+'</span><div class="mut">'+(S.role==='a'?(isAnon?'ولي أمر (من غير اسم)':'ولي أمر '+esc(kidName(b.kid,b.kidName)))+' · ':'')+fd(b.d,{day:'numeric',month:'long'})+'</div>'+(b.reply?'<span class="pill ok">اترد</span>':'<span class="pill">جديدة</span>')+'</div><p style="margin:8px 0 0">'+esc(b.t)+'</p>'+(b.reply?'<div class="reply"><b>رد الإدارة:</b> '+esc(b.reply)+'</div>':'')+'</div>'}
+
 async function load(){
- if(S.role==='o'){S.nurs=(await fs.collection('nurseries').get()).docs.map(dd);return}
+ if(S.role==='o'){
+  const[ns,of]=await Promise.all([fs.collection('nurseries').get(),fs.collection('ownerfb').get().catch(()=>({docs:[]}))]);
+  S.nurs=ns.docs.map(dd);S.ownerfb=of.docs.map(dd);return
+ }
  const r=nRef();
- if(S.role==='p'){const[n,ev,k,f,b]=await Promise.all([r.get(),r.collection('events').get(),r.collection('kids').doc(S.k).get(),r.collection('fees').where('kid','==',S.k).get(),r.collection('feedback').where('kid','==',S.k).get()]);
-  S.nur=dd(n);S.events=ev.docs.map(dd);S.kid=dd(k);S.fees=f.docs.map(dd);S.fb=b.docs.map(dd).sort((a,c)=>a.d<c.d?1:-1)}
- else{const[n,ev,k,f,b]=await Promise.all([r.get(),r.collection('events').get(),r.collection('kids').get(),r.collection('fees').get(),r.collection('feedback').get()]);
-  S.nur=dd(n);S.events=ev.docs.map(dd);S.kids=k.docs.map(dd).sort((a,c)=>String(a.name).localeCompare(c.name,'ar'));S.fees=f.docs.map(dd);S.fb=b.docs.map(dd).sort((a,c)=>a.d<c.d?1:-1)}}
+ if(S.role==='p'){
+  const[n,ev,k,f,b]=await Promise.all([r.get(),r.collection('events').get(),r.collection('kids').doc(S.k).get(),r.collection('fees').where('kid','==',S.k).get(),r.collection('feedback').where('kid','==',S.k).get()]);
+  S.nur=dd(n);S.events=ev.docs.map(dd);S.kid=dd(k);S.fees=f.docs.map(dd);S.fb=b.docs.map(dd).sort((a,c)=>a.d<c.d?1:-1)
+ }else{
+  const[n,ev,k,f,b]=await Promise.all([r.get(),r.collection('events').get(),r.collection('kids').get(),r.collection('fees').get(),r.collection('feedback').get()]);
+  S.nur=dd(n);S.events=ev.docs.map(dd);S.kids=k.docs.map(dd).sort((a,c)=>String(a.name).localeCompare(c.name,'ar'));S.fees=f.docs.map(dd);S.fb=b.docs.map(dd).sort((a,c)=>a.d<c.d?1:-1)
+ }
+}
+
 const chatOn=()=>S&&(tab==='chat'||(tab==='talk'&&sub==='chat'));
 function go(t){if(t)tab=t;const tabs=TABS[S.role];if(tab!=='settings'&&!tabs.some(x=>x[0]===tab))tab=tabs[0][0];
  if(S.role==='a'&&!S.kids.some(k=>k.id===sel))sel=S.kids[0]?.id||null;
@@ -305,72 +452,111 @@ function go(t){if(t)tab=t;const tabs=TABS[S.role];if(tab!=='settings'&&!tabs.som
    unsub=nRef().collection('kids').doc(ck).collection('msgs').orderBy('at').limitToLast(200).onSnapshot(q=>{S.msgs=q.docs.map(dd);if(chatOn()){$('#v').innerHTML=V[tab]();$('#v').scrollTop=1e6}},e=>{S.msgs=[];toast(msg(e))})}}
  else if(unsub){unsub();unsub=null;chatK=null}
  render()}
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+
 function applyTheme(){const r=document.documentElement,app=$('#app');
  if(TH.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',TH.mode);
  const pick=SW.find(x=>x[0]===TH.color);let c=null,n=null;
  if(pick){c=n=pick[2]}
  else if(S&&phase==='app'&&S.role==='p'&&S.kid){c=n=S.kid.g==='f'?GIRL:BOY}
- else if(S&&phase==='app'&&S.role==='a'&&S.nur&&/^#[0-9a-f]{6}$/i.test(S.nur.col)){n=S.nur.col}
+ else if(S&&phase==='app'&&S.role==='a'&&S.nur&&/^#[0-9a-f]{6}$/i.test(S.nur.col)){c=n=S.nur.col}
  if(c)app.style.setProperty('--c',c);else app.style.removeProperty('--c');
  if(n)app.style.setProperty('--n',n);else app.style.removeProperty('--n')}
+
 function kidSheet(id){const k=S.kids.find(x=>x.id===id);if(!k)return;
+ tmpEditKidPhoto=k.photo||'';
  $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:24px">تعديل بيانات الطفل</h2><div class="mut">دخول ولي الأمر: <span dir="ltr">'+esc(k.parentUser)+'</span></div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>'+
- '<form data-f="editkid" data-id="'+esc(k.id)+'"><label for="ekn">اسم الطفل</label><input id="ekn" required value="'+esc(k.name)+'"><div class="two"><div><label for="ekc">الفصل</label><input id="ekc" required value="'+esc(k.cls)+'"></div><div><label for="ekg">النوع</label><select id="ekg"><option value="m"'+(k.g!=='f'?' selected':'')+'>ولد</option><option value="f"'+(k.g==='f'?' selected':'')+'>بنت</option></select></div></div><button class="btn wide">حفظ التعديل</button></form>'+
- '<form data-f="parentlogin" data-id="'+esc(k.id)+'" style="margin-top:22px;border-top:1px solid var(--l);padding-top:8px"><h3 style="font-size:19px;margin-top:10px">تغيير دخول ولي الأمر</h3><p class="mut">لو ولي الأمر نسي كلمة السر. الدخول القديم هيتقفل، وهيدخل بالاسم والكلمة الجديدين.</p><div class="two"><div><label for="plu">اسم دخول جديد</label><input id="plu" dir="ltr" autocapitalize="none" required placeholder="'+esc(k.parentUser)+'2"></div><div><label for="plp">كلمة سر جديدة</label><input id="plp" dir="ltr" required minlength="6"></div></div><button class="btn alt wide">تغيير الدخول</button></form>';
+ '<form data-f="editkid" data-id="'+esc(k.id)+'"><label for="ekn">اسم الطفل</label><input id="ekn" required value="'+esc(k.name)+'"><div class="two"><div><label for="ekc">الفصل</label><input id="ekc" required value="'+esc(k.cls)+'"></div><div><label for="ekg">النوع</label><select id="ekg"><option value="m"'+(k.g!=='f'?' selected':'')+'>ولد</option><option value="f"'+(k.g==='f'?' selected':'')+'>بنت</option></select></div></div><label for="ekph">رقم واتساب ولي الأمر</label><input id="ekph" type="tel" dir="ltr" value="'+esc(k.phone||'')+'" placeholder="2010xxxxxxxx أو 9627xxxxxxxx"><label for="ekimg">تغيير صورة الطفل</label><input id="ekimg" type="file" accept="image/*">'+(tmpEditKidPhoto?'<img id="ekprev" class="photo-prev" src="'+esc(tmpEditKidPhoto)+'" alt=""><button type="button" class="btn ghost sm" data-clr-kphoto style="display:block;margin:0 auto">إزالة الصورة</button>':'<img id="ekprev" class="photo-prev" style="display:none" alt="">')+'<button class="btn wide">حفظ التعديل</button></form>'+
+ '<form data-f="parentlogin" data-id="'+esc(k.id)+'" style="margin-top:22px;border-top:1px solid var(--l);padding-top:8px"><h3 style="font-size:19px;margin-top:10px">تغيير دخول ولي الأمر</h3><p class="mut">لو ولي الأمر نسي كلمة السر. الدخول القديم هيتقفل.</p><div class="two"><div><label for="plu">اسم دخول جديد</label><input id="plu" dir="ltr" autocapitalize="none" required placeholder="'+esc(k.parentUser)+'2"></div><div><label for="plp">كلمة سر جديدة</label><input id="plp" dir="ltr" required minlength="6"></div></div><button class="btn alt wide">تغيير الدخول</button></form>'+
+ '<div style="margin-top:20px;border-top:1px solid var(--l);padding-top:12px"><button type="button" class="btn ghost wide" data-del="kid" data-key="'+esc(k.id)+'">حذف الطفل نهائياً</button></div>';
  $('#shade').classList.add('open')}
+
 function edSheet(type,key){const k=K(),hd=t=>'<div class="row"><h2 style="font-size:24px">'+t+'</h2><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>',
  del='<button type="button" class="btn ghost wide" data-del="'+type+'" data-key="'+esc(key)+'">مسح</button>';let h='';
  if(type==='note'){const x=arr(k.notes)[+key];if(!x)return;h=hd('تعديل ملاحظة')+'<form data-f="ednote" data-key="'+key+'"><label for="enb">من</label><input id="enb" value="'+esc(x.by)+'"><label for="ent">الملاحظة</label><textarea id="ent" rows="4" required>'+esc(x.t)+'</textarea><button class="btn wide">حفظ</button></form>'+del}
  else if(type==='exam'){const x=arr(k.exams)[+key];if(!x)return;h=hd('تعديل درجة')+'<form data-f="edexam" data-key="'+key+'"><label for="et2">اسم الامتحان</label><input id="et2" required value="'+esc(x.t)+'"><div class="two"><div><label for="es2">الدرجة</label><input id="es2" type="number" min="0" required value="'+esc(x.s)+'"></div><div><label for="em2">من</label><input id="em2" type="number" min="1" required value="'+esc(x.m)+'"></div></div><label for="ed2">التاريخ</label><input id="ed2" type="date" required value="'+esc(x.d)+'"><button class="btn wide">حفظ</button></form>'+del}
  else if(type==='event'){const x=S.events.find(e=>e.id===key);if(!x)return;h=hd('تعديل فعالية')+'<form data-f="edevent" data-key="'+esc(key)+'"><label for="vt2">اسم الفعالية</label><input id="vt2" required value="'+esc(x.t)+'"><label for="vd2">التاريخ</label><input id="vd2" type="date" required value="'+esc(x.d)+'"><label for="vx2">التفاصيل</label><input id="vx2" value="'+esc(x.x)+'"><button class="btn wide">حفظ</button></form>'+del}
- else if(type==='fee'){const x=S.fees.find(f=>f.id===key);if(!x)return;const st=x.paid?'paid':x.pend?'pend':'none';h=hd('تعديل مصاريف')+'<div class="mut">'+esc(kidName(x.kid,x.kidName))+'</div><form data-f="edfee" data-key="'+esc(key)+'"><label for="ft2">البند</label><input id="ft2" required value="'+esc(x.t)+'"><div class="two"><div><label for="fa2">المبلغ (ج.م)</label><input id="fa2" type="number" min="0" required value="'+esc(x.a)+'"></div><div><label for="fd2">آخر ميعاد</label><input id="fd2" type="date" required value="'+esc(x.due)+'"></div></div><label for="fs2">الحالة</label><select id="fs2">'+[['none','لسه متدفعش'],['pend','مستني تأكيد'],['paid','مدفوع']].map(o=>'<option value="'+o[0]+'"'+(o[0]===st?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><button class="btn wide">حفظ</button></form>'+del}
+ else if(type==='fee'){const x=S.fees.find(f=>f.id===key);if(!x)return;const st=x.paid?'paid':x.pend?'pend':'none';h=hd('تعديل مصاريف')+'<div class="mut">'+esc(kidName(x.kid,x.kidName))+'</div><form data-f="edfee" data-key="'+esc(key)+'"><label for="ft2">البند</label><input id="ft2" required value="'+esc(x.t)+'"><div class="two"><div><label for="fa2">المبلغ (ج.م)</label><input id="fa2" type="number" min="0" required value="'+esc(x.a)+'"></div><div><label for="fd2">آخر ميعاد</label><input id="fd2" type="date" required value="'+esc(x.due)+'"></div></div><label for="fs2">الحالة</label><select id="fs2">'+[['none','لسه متدفعش'],['pend','مستني تأكيد'],['paid','مدفوع ✓']].map(o=>'<option value="'+o[0]+'"'+(o[0]===st?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><button class="btn wide">حفظ</button></form>'+del}
  else if(type==='msg'){const x=(S.msgs||[]).find(m=>m.id===key);if(!x)return;const me=(x.from==='p')===(S.role==='p');h=hd(me?'تعديل رسالة':'رسالة ولي الأمر')+(me?'<form data-f="edmsg" data-key="'+esc(key)+'"><label for="mt2">الرسالة</label><textarea id="mt2" rows="3" required>'+esc(x.t)+'</textarea><button class="btn wide">حفظ</button></form>':'<div class="card">'+esc(x.t)+'</div>')+del}
  $('#sheet').innerHTML=h;$('#shade').classList.add('open')}
+
 function nurSheet(id){const n=(S.nurs||[]).find(x=>x.id===id);if(!n)return;
- $('#sheet').innerHTML='<div class="row"><h2 style="font-size:24px">تعديل الحضانة</h2><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div><form data-f="ednur" data-key="'+esc(id)+'"><label for="nn2">اسم الحضانة</label><input id="nn2" required value="'+esc(n.name)+'"><label for="na2">المنطقة</label><input id="na2" required value="'+esc(n.area)+'"><button class="btn wide">حفظ</button></form>'+
- '<form data-f="adminlogin" data-key="'+esc(id)+'" style="margin-top:22px;border-top:1px solid var(--l);padding-top:8px"><h3 style="font-size:19px;margin-top:10px">تغيير دخول الإدارة</h3><p class="mut">الدخول الحالي: <span dir="ltr">'+esc(n.adminUser)+'</span>. لو اتغيّر، الدخول القديم هيتقفل.</p><div class="two"><div><label for="alu">اسم دخول جديد</label><input id="alu" dir="ltr" autocapitalize="none" required></div><div><label for="alp">كلمة سر جديدة</label><input id="alp" dir="ltr" required minlength="6"></div></div><button class="btn alt wide">تغيير الدخول</button></form>';
+ const isSusp=n.status==='suspended';
+ const isPaid=n.sub==='paid';
+ $('#sheet').innerHTML='<div class="row"><h2 style="font-size:22px">إدارة الحضانة</h2><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div>'+
+ '<form data-f="ednur" data-key="'+esc(id)+'"><label for="nn2">اسم الحضانة</label><input id="nn2" required value="'+esc(n.name)+'"><label for="na2">المنطقة</label><input id="na2" required value="'+esc(n.area)+'">'+
+ '<div class="two"><div><label for="nsub">حالة الاشتراك</label><select id="nsub"><option value="unpaid"'+(isPaid?'':' selected')+'>مدفعش</option><option value="paid"'+(isPaid?' selected':'')+'>دافع ✓</option></select></div>'+
+ '<div><label for="nstat">حالة الحساب</label><select id="nstat"><option value="active"'+(isSusp?'':' selected')+'>مفعّل</option><option value="suspended"'+(isSusp?' selected':'')+'>موقوف</option></select></div></div>'+
+ '<label for="nomsg">رسالة من الأونر للحضانة (تظهر في لوحتهم)</label><textarea id="nomsg" rows="2" placeholder="اكتب تنبيه أو تذكير بالاشتراك...">'+esc(n.ownerMsg||'')+'</textarea>'+
+ '<button class="btn wide">حفظ التعديلات</button></form>'+
+ '<form data-f="adminlogin" data-key="'+esc(id)+'" style="margin-top:20px;border-top:1px solid var(--l);padding-top:8px"><h3 style="font-size:18px;margin-top:8px">تغيير دخول الإدارة</h3><p class="mut">الدخول الحالي: <span dir="ltr">'+esc(n.adminUser)+'</span></p><div class="two"><div><label for="alu">اسم دخول جديد</label><input id="alu" dir="ltr" autocapitalize="none" required></div><div><label for="alp">كلمة سر جديدة</label><input id="alp" dir="ltr" required minlength="6"></div></div><button class="btn alt wide">تغيير الدخول</button></form>';
  $('#shade').classList.add('open')}
+
 async function doDelete(type,key){const k=K(),kRef=k?nRef().collection('kids').doc(k.id):null;
  if(type==='note')await kRef.update({notes:arr(k.notes).filter((x,i)=>i!==+key)});
  else if(type==='exam')await kRef.update({exams:arr(k.exams).filter((x,i)=>i!==+key)});
  else if(type==='event')await nRef().collection('events').doc(key).delete();
  else if(type==='fee')await nRef().collection('fees').doc(key).delete();
- else if(type==='msg')await nRef().collection('kids').doc(S.role==='p'?S.k:sel).collection('msgs').doc(key).delete()}
+ else if(type==='msg')await nRef().collection('kids').doc(S.role==='p'?S.k:sel).collection('msgs').doc(key).delete();
+ else if(type==='kid'){
+  const kidObj=S.kids.find(x=>x.id===key);
+  await nRef().collection('kids').doc(key).delete();
+  if(kidObj&&kidObj.parentUid){try{await fs.collection('profiles').doc(kidObj.parentUid).delete()}catch(e){}}
+  const kf=await nRef().collection('fees').where('kid','==',key).get();
+  for(const d of kf.docs)await d.ref.delete();
+  await nRef().update({kidsCount:FV.increment(-1)});
+ }}
+
 function sheet(){const k=S.kid,n=S.nur,f=S.fees.find(x=>x.id===pay);if(!f)return;
  const m={insta:n.insta?'<p class="mut">حوّل المبلغ من تطبيق إنستاباي على العنوان ده، واكتب اسم الطفل في الملاحظات:</p><div class="code">'+esc(n.insta)+'</div><button class="btn wide" data-done="إنستاباي">أنا حوّلت المبلغ</button>':empty('الحضانة لسه مضافتش عنوان إنستاباي.'),
- wallet:n.wallet?'<p class="mut">حوّل من فودافون كاش أو أي محفظة على الرقم ده:</p><div class="code">'+esc(n.wallet)+'</div><button class="btn wide" data-done="محفظة موبايل">أنا حوّلت المبلغ</button>':empty('الحضانة لسه مضافتش رقم محفظة.'),
- visa:empty('الدفع بالفيزا هيتفعّل لما نربط التطبيق ببوابة دفع زي Paymob.')};
- $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:22px">'+esc(f.t)+'</h2><b class="dsp" style="font-size:28px;color:var(--c)">'+money(f.a)+'</b><div class="mut">'+esc(k.name)+'</div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div><div class="meth">'+[['insta','إنستاباي'],['wallet','محفظة موبايل'],['visa','فيزا (قريبًا)']].map(x=>'<button data-m="'+x[0]+'" class="'+(meth===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+m[meth];
+ wallet:n.wallet?'<p class="mut">حوّل من فودافون كاش أو أي محفظة على الرقم ده:</p><div class="code">'+esc(n.wallet)+'</div><button class="btn wide" data-done="محفظة موبايل">أنا حوّلت المبلغ</button>':empty('الحضانة لسه مضافتش رقم محفظة.')};
+ $('#sheet').innerHTML='<div class="row"><div><h2 style="font-size:22px">'+esc(f.t)+'</h2><b class="dsp" style="font-size:28px;color:var(--c)">'+money(f.a)+'</b><div class="mut">'+esc(k.name)+'</div></div><button class="btn ghost" data-close aria-label="إغلاق">✕</button></div><div class="meth" style="grid-template-columns:1fr 1fr">'+[['insta','إنستاباي'],['wallet','محفظة موبايل']].map(x=>'<button data-m="'+x[0]+'" class="'+(meth===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+m[meth];
  $('#shade').classList.add('open')}
-function render(){const app=$('#app');
+
+function render(){
  if(phase!=='app'){$('#top').innerHTML='';$('#nav').innerHTML='';$('#sendbar').innerHTML='';$('#v').innerHTML=phase==='setup'?V.setup():phase==='login'?V.login():wait();applyTheme();return}
  const tabs=TABS[S.role],n=S.role==='o'?null:S.nur;applyTheme();
- $('#top').innerHTML=logoSvg+'<h3>My Kids<small>'+(n?esc(n.name):'صاحب المنصة')+' · <span dir="ltr">'+esc(S.user)+'</span></small></h3><button class="btn ghost icb'+(tab==='settings'?' on':'')+'" data-tab="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="btn ghost" data-out style="padding:8px 12px">خروج</button>';
+ $('#top').innerHTML=topLogo()+'<h3>My Kids<small>'+(n?esc(n.name):'صاحب المنصة')+' · <span dir="ltr">'+esc(S.user)+'</span></small></h3><button class="btn ghost icb'+(tab==='settings'?' on':'')+'" data-tab="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="btn ghost" data-out style="padding:8px 12px">خروج</button>';
  $('#v').innerHTML=V[tab]();$('#v').scrollTop=chatOn()?1e6:0;
- const open=S.role==='a'?S.fb.filter(b=>!b.reply).length:0;
- $('#nav').innerHTML=tabs.length>1?tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+ic(t[2])+t[1]+(t[0]==='fb'&&open?'<i>'+open+'</i>':'')+'</button>').join(''):'';
+ const open=S.role==='a'?S.fb.filter(b=>!b.reply).length:(S.role==='o'?(S.ownerfb||[]).length:0);
+ $('#nav').innerHTML=tabs.length>1?tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+ic(t[2])+t[1]+((t[0]==='fb'||t[0]==='ofb')&&open?'<i>'+open+'</i>':'')+'</button>').join(''):'';
  $('#sendbar').innerHTML=chatOn()&&K()?'<form class="send" data-f="msg"><input id="mi" placeholder="اكتب رسالة…" autocomplete="off" required aria-label="رسالة"><button class="btn alt">إرسال</button></form>':''}
+
 async function makeUser(u,p){const c=await sec.auth().createUserWithEmailAndPassword(toEmail(u),p);const id=c.user.uid;await sec.auth().signOut();return id}
+
 async function boot(u){if(unsub){unsub();unsub=null;chatK=null}
- if(!u){S=null;phase='login';render();return}
+ if(!u){S=null;phase='login';render();
+  try{if(!localStorage.getItem('mykids-terms-ok'))showConsentSheet()}catch(e){}
+  return}
  phase='loading';render();
  try{if(u.email===OWNER_EMAIL)S={role:'o',uid:u.uid,user:'owner'};
   else{const p=await fs.collection('profiles').doc(u.uid).get();if(!p.exists){lerr='الحساب ده مش متسجل في أي حضانة.';await auth.signOut();return}
    const d=p.data();S={role:d.role,uid:u.uid,user:d.username,n:d.nursery,k:d.kid}}
-  await load();phase='app';tab='';sub='chat';lerr='';go()}
- catch(e){lerr=msg(e);await auth.signOut()}}
+  await load();phase='app';tab='';sub='chat';lerr='';go();
+  try{if(!localStorage.getItem('mykids-terms-ok'))showConsentSheet()}catch(e){}
+ }catch(e){lerr=msg(e);await auth.signOut()}}
+
 if(ready){sec.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});auth.onAuthStateChanged(boot)}
 render();
+
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');
  if(ev.target.id==='shade'||(b&&b.hasAttribute('data-close'))){$('#shade').classList.remove('open');return}
  if(!b){const bm=ev.target.closest('[data-msg]');if(bm)edSheet('msg',bm.dataset.msg);return}
  const d=b.dataset;
  try{
  if(b.hasAttribute('data-out')){await auth.signOut()}
+ else if(b.hasAttribute('data-legal')){openLegalSheet()}
+ else if(b.hasAttribute('data-accept-terms')){try{localStorage.setItem('mykids-terms-ok','1')}catch(e){}$('#shade').classList.remove('open');toast('تمت الموافقة')}
+ else if(b.hasAttribute('data-install')){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;render()}}
  else if(d.tab){go(d.tab)}
  else if(d.sub){sub=d.sub;go()}
  else if(d.addt){addT=d.addt;render()}
+ else if(d.kf){kidFilter=d.kf;render()}
+ else if(d.nf){nurFilter=d.nf;render()}
+ else if(d.att){attSel=d.att;render()}
+ else if(d.ncol){const inp=$('#ncolv');if(inp)inp.value=d.ncol;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+ else if(b.hasAttribute('data-clr-kphoto')){tmpEditKidPhoto='';const p=$('#ekprev');if(p)p.style.display='none';b.style.display='none'}
  else if(d.pay){pay=d.pay;sheet()}
  else if(d.m){meth=d.m;sheet()}
  else if(d.tm){TH.mode=d.tm;saveTH();render()}
@@ -379,31 +565,65 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.ednur){nurSheet(d.ednur)}
  else if(d.del){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='اضغط تاني للتأكيد';b.classList.add('danger');return}
   b.disabled=true;await doDelete(d.del,d.key);$('#shade').classList.remove('open');toast('اتمسح');if(d.del!=='msg'){await load();render()}}
+ else if(d.delofb){b.disabled=true;await fs.collection('ownerfb').doc(d.delofb).delete();toast('اتمسحت الرسالة');await load();render()}
  else if(d.editkid){kidSheet(d.editkid)}
  else if(d.done){b.disabled=true;await nRef().collection('fees').doc(pay).update({pend:true,how:d.done});$('#shade').classList.remove('open');toast('اتبعت للحضانة، وهتأكد الاستلام');await load();render()}
- else if(d.ok){b.disabled=true;await nRef().collection('fees').doc(d.ok).update({paid:true,pend:false});toast('اتأكد الاستلام وظهر عند ولي الأمر');await load();render()}
+ else if(d.ok){b.disabled=true;await nRef().collection('fees').doc(d.ok).update({paid:true,pend:false});toast('اتأكد الاستلام وظهر عند ولي الأمر ✓');await load();render()}
  }catch(e){b.disabled=false;toast(msg(e))}});
-document.addEventListener('change',ev=>{if(ev.target.id==='ks'){sel=ev.target.value;go()}});
+
+document.addEventListener('change',async ev=>{
+ if(ev.target.id==='ks'){sel=ev.target.value;go()}
+ else if(ev.target.id==='kimg'){
+  const f=ev.target.files[0];if(!f)return;
+  toast('جاري ضغط الصورة…');tmpKidPhoto=await resizeImg(f,180,0.72);render();
+ }
+ else if(ev.target.id==='ekimg'){
+  const f=ev.target.files[0];if(!f)return;
+  toast('جاري ضغط الصورة…');tmpEditKidPhoto=await resizeImg(f,180,0.72);
+  const p=$('#ekprev');if(p){p.src=tmpEditKidPhoto;p.style.display='block'}
+ }
+ else if(ev.target.id==='nlogo'){
+  const f=ev.target.files[0];if(!f)return;
+  toast('جاري ضغط الشعار…');tmpNurLogo=await resizeImg(f,150,0.75);render();
+ }
+});
+
 document.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target,f=fm.dataset.f,v=id=>$('#'+id).value.trim(),btn=fm.querySelector('button');
  if(btn)btn.disabled=true;
  try{
  if(f==='login'){lerr='';await auth.signInWithEmailAndPassword(toEmail(v('lu')),$('#lp').value);return}
  const k=K(),kRef=k&&S.role==='a'?nRef().collection('kids').doc(k.id):null;
  if(f==='msg'){const t=v('mi');if(!t)return;$('#mi').value='';await nRef().collection('kids').doc(S.role==='p'?S.k:sel).collection('msgs').add({from:S.role==='p'?'p':'t',t,at:FV.serverTimestamp()});return}
- if(f==='day'){await kRef.update({day:['الحضور','الأكل','النوم','المزاج'].map((l,i)=>({k:l,v:v('d'+i)||'—'})),dayDate:today()});toast('تقرير النهارده اتنشر')}
+ if(f==='day'){
+  const chosenAtt=fm.querySelector('.att-grid button[class^="on-"]')?.dataset.att||attSel||'حاضر';
+  const items=[{k:'الحضور',v:chosenAtt}].concat(['الأكل','النوم','المزاج'].map((l,i)=>({k:l,v:v('d'+i)||'—'})));
+  await kRef.update({att:chosenAtt,day:items,dayDate:today()});toast('تقرير النهارده والحضور اتنشر');
+ }
  else if(f==='note'){await kRef.update({notes:[{by:v('nb')||'إدارة الحضانة',d:today(),t:v('nt')}].concat(arr(k.notes)).slice(0,100)});toast('الملاحظة وصلت لولي الأمر')}
  else if(f==='exam'){await kRef.update({exams:[{t:v('et'),d:today(),s:+v('es'),m:+v('em')||10}].concat(arr(k.exams)).slice(0,100)});toast('الدرجة اتضافت')}
  else if(f==='skill'){const n=v('sn'),sk=arr(k.skills).filter(s=>s.n!==n);sk.push({n,v:+$('#sv').value});await kRef.update({skills:sk});toast('التقييم اتحفظ')}
  else if(f==='fee'){await nRef().collection('fees').add({kid:k.id,kidName:k.name,t:v('ft'),a:+v('fa'),due:v('fdu'),paid:false,pend:false});toast('المصاريف ظهرت عند ولي الأمر')}
  else if(f==='event'){await nRef().collection('events').add({t:v('vt'),d:v('vd'),x:v('vx')});toast('الفعالية اتنشرت لكل الأهالي')}
- else if(f==='info'){await nRef().update({insta:v('ii'),wallet:v('iw'),hours:lines(v('ih')).map(a=>({d:a[0],h:a[1]||''})),sched:lines(v('is')).map(a=>({h:a[0],t:a[1]||''})),teachers:lines(v('it')).map(a=>({n:a[0],r:a[1]||''}))});toast('بيانات الحضانة اتحفظت')}
- else if(f==='fb'){const anon=$('#ba').checked;await nRef().collection('feedback').add({kid:S.k,kidName:anon?'':S.kid.name,ty:$('#bt').value,t:v('bx'),d:today(),anon});toast('رسالتك وصلت للإدارة')}
+ else if(f==='info'){
+  const upd={col:$('#ncolv').value||'#f2522f',insta:v('ii'),wallet:v('iw'),hours:lines(v('ih')).map(a=>({d:a[0],h:a[1]||''})),sched:lines(v('is')).map(a=>({h:a[0],t:a[1]||''})),teachers:lines(v('it')).map(a=>({n:a[0],r:a[1]||''}))};
+  if(tmpNurLogo!==null)upd.logo=tmpNurLogo;
+  await nRef().update(upd);tmpNurLogo=null;toast('بيانات وشعار الحضانة اتحفظت');
+ }
+ else if(f==='ownerfb'){
+  await fs.collection('ownerfb').add({nursery:S.n,nurName:S.nur.name,t:v('ofm'),d:today(),at:FV.serverTimestamp()});
+  toast('رسالتك وصلت لصاحب المنصة');
+ }
+ else if(f==='fb'){
+  const anon=$('#ba').checked;
+  await nRef().collection('feedback').add({kid:anon?'':S.k,kidName:anon?'':S.kid.name,ty:$('#bt').value,t:v('bx'),d:today(),anon});
+  toast('رسالتك وصلت للإدارة');
+ }
  else if(f==='re'){await nRef().collection('feedback').doc(fm.dataset.id).update({reply:v('r-'+fm.dataset.id)});toast('الرد وصل لولي الأمر')}
  else if(f==='kid'){const u=v('ku').toLowerCase();if(!okUser(u)){toast('اسم الدخول بالإنجليزي أو أرقام، من 3 لـ 30 حرف');return}
   const uidN=await makeUser(u,$('#kp').value),ref=nRef().collection('kids').doc();
-  await ref.set({name:v('kn'),cls:v('kc'),g:$('#kg').value,parentUser:u,parentUid:uidN,day:[],skills:[],exams:[],notes:[]});
+  await ref.set({name:v('kn'),cls:v('kc'),g:$('#kg').value,phone:v('kph'),photo:tmpKidPhoto||'',parentUser:u,parentUid:uidN,day:[],skills:[],exams:[],notes:[]});
   await fs.collection('profiles').doc(uidN).set({role:'p',nursery:S.n,kid:ref.id,username:u});
-  await nRef().update({kidsCount:FV.increment(1)});sel=ref.id;toast('اتسجل. ابعت لولي الأمر: '+u)}
+  await nRef().update({kidsCount:FV.increment(1)});sel=ref.id;tmpKidPhoto='';toast('اتسجل. ابعت لولي الأمر: '+u)}
  else if(f==='pw'){if($('#pw1').value!==$('#pw2').value){toast('كلمتين السر الجديدة مش زي بعض');return}
   const cu=auth.currentUser;await cu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(cu.email,$('#pw0').value));await cu.updatePassword($('#pw1').value);toast('كلمة السر اتغيّرت')}
  else if(f==='ednote'){const a=arr(k.notes).slice(),i=+fm.dataset.key;a[i]=Object.assign({},a[i],{by:v('enb')||'إدارة الحضانة',t:v('ent')});await kRef.update({notes:a});toast('الملاحظة اتعدّلت')}
@@ -417,17 +637,23 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.ta
   const old=await fs.collection('profiles').where('nursery','==',S.n).where('role','==','p').where('kid','==',kid).get();
   for(const d of old.docs)if(d.id!==uidN)await fs.collection('profiles').doc(d.id).delete();
   await nRef().collection('kids').doc(kid).update({parentUser:u,parentUid:uidN});toast('الدخول الجديد: '+u)}
- else if(f==='ednur'){await fs.collection('nurseries').doc(fm.dataset.key).update({name:v('nn2'),area:v('na2')});toast('الحضانة اتعدّلت')}
+ else if(f==='ednur'){
+  await fs.collection('nurseries').doc(fm.dataset.key).update({
+   name:v('nn2'),area:v('na2'),sub:$('#nsub').value,status:$('#nstat').value,ownerMsg:v('nomsg')
+  });toast('تم تحديث بيانات وحالة الحضانة')}
  else if(f==='adminlogin'){const u=v('alu').toLowerCase();if(!okUser(u)){toast('اسم الدخول بالإنجليزي أو أرقام، من 3 لـ 30 حرف');return}
   const nid=fm.dataset.key,uidN=await makeUser(u,$('#alp').value);
   await fs.collection('profiles').doc(uidN).set({role:'a',nursery:nid,username:u});
   const old=await fs.collection('profiles').where('nursery','==',nid).where('role','==','a').get();
   for(const d of old.docs)if(d.id!==uidN)await fs.collection('profiles').doc(d.id).delete();
   await fs.collection('nurseries').doc(nid).update({adminUser:u});toast('دخول الإدارة الجديد: '+u)}
- else if(f==='editkid'){await nRef().collection('kids').doc(fm.dataset.id).update({name:v('ekn'),cls:v('ekc'),g:$('#ekg').value});$('#shade').classList.remove('open');toast('بيانات الطفل اتعدّلت')}
+ else if(f==='editkid'){
+  const upd={name:v('ekn'),cls:v('ekc'),g:$('#ekg').value,phone:v('ekph')};
+  if(tmpEditKidPhoto!==null)upd.photo=tmpEditKidPhoto;
+  await nRef().collection('kids').doc(fm.dataset.id).update(upd);tmpEditKidPhoto=null;$('#shade').classList.remove('open');toast('بيانات الطفل اتعدّلت')}
  else if(f==='nur'){const u=v('nu').toLowerCase();if(!okUser(u)){toast('اسم الدخول بالإنجليزي أو أرقام، من 3 لـ 30 حرف');return}
   const uidN=await makeUser(u,$('#np').value),ref=fs.collection('nurseries').doc();
-  await ref.set({name:v('nn'),area:v('na'),col:COLS[(S.nurs||[]).length%6],insta:'',wallet:'',hours:[],sched:[],teachers:[],adminUser:u,kidsCount:0});
+  await ref.set({name:v('nn'),area:v('na'),col:COLS[(S.nurs||[]).length%6],insta:'',wallet:'',hours:[],sched:[],teachers:[],adminUser:u,kidsCount:0,sub:'unpaid',status:'active',ownerMsg:''});
   await fs.collection('profiles').doc(uidN).set({role:'a',nursery:ref.id,username:u});toast('الحضانة اتضافت. دخول الإدارة: '+u)}
  if(fm.closest('#sheet'))$('#shade').classList.remove('open');
  fm.reset();await load();render()
